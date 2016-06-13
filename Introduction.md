@@ -19,5 +19,7 @@ There are some DB features which are available only among tables of the same tab
 - transactions may span only tables of the same tablespace
 - subqueries may span only tables of the same tablespace
 
+Replication is configured at tablespace level, for each tablespace only one server is designed to be the 'leader' (manager) and then you can configure a set of 'replicas'.
+The system automatically replicates data and handles transparently server failures.
 
 
