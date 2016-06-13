@@ -27,15 +27,37 @@ Old pages are not deleted instantly because they can be part of and older valid 
 
 ## Data page format
 Each data page contains:
-- the tablespace name: string
-- the tablename: string
 - the number of records: integer
 - the list of key/values:
 -- key: byte array
 -- value: byte array
 
-strings are encoded in UTF-8 and are stored writing the length of the encoded string before the actual byte[] data. We use the "varint" format in order to optimize the case of short strings.
-byte arrays are encoded by writing the raw data, prependend by a varint which represents the length of the array
+## Table metadata file
 
+
+## Values serialization
+
+There are the common rules used for serialization:
+-- strings are encoded in UTF-8 and are stored writing the length of the encoded string before the actual byte[] data. We use the "varint" format in order to optimize the case of short strings.
+-- byte arrays are encoded by writing the raw data, prependend by a varint which represents the length of the array
+-- integers are always unsigned and keep 4 bytes
+-- longs are always unsigned and keep 4 bytes
+-- timestamps are encoding storing a number of millis since the epoch, as long, and so take 8 bytes
+
+
+## Record serialization
+
+For each logical record, that is a Map<String,Object> the corrisponding (byte[], byte[])  representation is:
+- key: the concatencation of the serialized values of the primary key columns
+- value: the sequence of values which are not in the primary key
+
+For each Column in the table we keep and internal ID (serialPosition), which is assigned when the column is added to the table. These ids are never recycled, even in case of drop/add of the same column "name".
+
+For each field in the value:
+- a varint which represent the ID of the column
+- the serialized value for the column
+
+* null values in primary key are not allowed
+* null values in the value are not written
 
 
