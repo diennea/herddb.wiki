@@ -1,0 +1,41 @@
+# Data storage
+
+## From Key-Value to Tables
+
+HerdDB internal architecture handles a table as a set of key-values, in Java it is a very large Map<byte[],byte[]>, but usually you are going to use HerdDB using SQL syntax and the concept of Table.
+The system maps each row from the columnar format (in Java it is something like a Map<String,Object>) to the key-value format (byte[], byte[]), tearing apart the 'primary key' part (one or multiple columns) from the 'value' part (the other columns).
+
+HerdDB keeps local SoftReferences to the deserialized version of rows as a cache in order to support subsequent queries on the same data.
+
+
+## Transaction log
+
+The core of HerdDB is the transaction log, which is built upon Apache BookKeeper in case of replication, every mutation on data is written to the log and then applied to the in memory version of the row.
+The log is continuously read from replicas, this way each replica applies the same changes to data and remains in synch with the actual leader. There is no limit to the number of replicas.
+To each write to the log a "sequence number" is assigned and this is the key to define snapshots which can be transferred consistently on the network.
+
+## Data pages and snapshots
+
+At any given time data is stored in part in a memory buffer and in part on disk. No data will be lost if the JVM crashed clearing the buffer, because the log is the source of the truth and database can be recovered from it and a snapshot.
+
+When a row is stored on disk it is assigned to a "data page", at the tirst mutation of the record it is detached from the data page and the page is marked as 'dirty'.
+At checkpoint time all the 'dirty pages' are dismissed and every record on them is used to build new pages, together with new records or updated records.
+Records modified/inserted/deleted in the scope of a transaction are never written to disk and they are not present on the main buffer, this way on disk and on the main memory there is always a consistent, commited, snapshot of data. Each transaction uses a local temporary buffer to store data.
+
+During the checkpoint the list of the ids of the "active pages" is written to disk, together with the actual log sequence number. 
+Old pages are not deleted instantly because they can be part of and older valid snapshot and maybe requested to do a full table scan at the "age" (log position) of that snapshot.
+
+## Data page format
+Each data page contains:
+- the tablespace name: string
+- the tablename: string
+- the number of records: integer
+- the list of key/values:
+-- key: byte array
+-- value: byte array
+
+strings are encoded in UTF-8 and are stored writing the length of the encoded string before the actual byte[] data. We use the "varint" format in order to optimize the case of short strings.
+byte arrays are encoded by writing the raw data, prependend by a varint which represents the length of the array
+
+
+
