@@ -25,15 +25,63 @@ Records modified/inserted/deleted in the scope of a transaction are never writte
 During the checkpoint the list of the ids of the "active pages" is written to disk, together with the actual log sequence number. 
 Old pages are not deleted instantly because they can be part of and older valid snapshot and maybe requested to do a full table scan at the "age" (log position) of that snapshot.
 
+## Local Tablespace Table Metadata file
+
+For each Tablespace there is a file which keeps the actual schema of the tablespace at checkpoint time.
+The name of the file is tables.LEDGERID.OFFSET.tablesmetadata.
+
+At each checkpoint this structure is written to the file:
+- tableSpaceName: string
+- ledgerId: long
+- offset: long
+- numTables: int
+- for each table:
+-- table: Table
+
+## Table schema serialized format
+
+The schema of a table is serialized as follows:
+- tableSpaceName: string
+- tableName: string
+- auto_increment: byte (>0 auto_increment enabled)
+- maxSerialPosition: varint
+- numPrimaryKeyColumns: byte
+- for each primary key column: 
+-- columnName: string
+- flags: varint
+- numberOfColumns: varint
+- for each column:
+-- column: Column metadata
+
+** Column metadata serialized format
+
+Metadata about a column are stored as follows:
+- columnName: string
+- columnType: varint
+- serialPosition: varint
+- flags: varint
+
 ## Data page format
-Each data page contains:
+Each data page on disk is stored as follows:
+- flags: varint (fixed value '0')
 - the number of records: integer
 - the list of key/values:
 -- key: byte array
 -- value: byte array
+- md5checksum: byte array
 
-## Table metadata file
+## Table checkpoints file
 
+At each checkpoint a the "checkpoints" file for each table is updated appending the actual status of the table, for each checkpoint we have this sequence:
+- marker: int (TABLE_STATUS_MARKER, fixed magic value '1233')
+- tableName: string
+- leaderId: long
+- offset: long
+- nextPage: long
+- nextPrimaryKeyValue: byte array
+- numberOfActivePages: varint
+- for each page:
+-- pageId: varlong
 
 ## Values serialization
 
