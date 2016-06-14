@@ -1,5 +1,3 @@
-# Data storage
-
 ## From Key-Value to Tables
 
 HerdDB internal architecture handles a table as a set of key-values, in Java it is a very large Map<byte[],byte[]>, but usually you are going to use HerdDB using SQL syntax and the concept of Table.
