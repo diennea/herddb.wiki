@@ -18,9 +18,9 @@ To each write to the log a "sequence number" is assigned and this is the key to 
 
 At any given time data is stored in part in a memory buffer and in part on disk. No data will be lost if the JVM crashed clearing the buffer, because the log is the source of the truth and database can be recovered from it and a snapshot.
 
-When a row is stored on disk it is assigned to a "data page", at the tirst mutation of the record it is detached from the data page and the page is marked as 'dirty'.
+When a row is stored on disk it is assigned to a "data page", at the first mutation of the record it is detached from the data page and the page is marked as 'dirty'.
 At checkpoint time all the 'dirty pages' are dismissed and every record on them is used to build new pages, together with new records or updated records.
-Records modified/inserted/deleted in the scope of a transaction are never written to disk and they are not present on the main buffer, this way on disk and on the main memory there is always a consistent, commited, snapshot of data. Each transaction uses a local temporary buffer to store data.
+Records modified/inserted/deleted in the scope of a transaction are never written to disk and they are not present on the main buffer, this way on disk and on the main memory there is always a consistent and committed snapshot of data. Each transaction uses a local temporary buffer to store data.
 
 During the checkpoint the list of the ids of the "active pages" is written to disk, together with the actual log sequence number. 
 Old pages are not deleted instantly because they can be part of and older valid snapshot and maybe requested to do a full table scan at the "age" (log position) of that snapshot.
@@ -78,7 +78,7 @@ At each checkpoint a the "checkpoints" file for each table is updated appending 
 - leaderId: long
 - offset: long
 - nextPage: long
-- nextPrimaryKeyValue: byte array
+- nextPrimaryKeyValue: byte array (contains the serialized version of the next generated primary key value, format depends on the column type)
 - numberOfActivePages: varint
 - for each page:
 -- pageId: varlong
@@ -86,25 +86,28 @@ At each checkpoint a the "checkpoints" file for each table is updated appending 
 ## Values serialization
 
 There are the common rules used for serialization:
--- strings are encoded in UTF-8 and are stored writing the length of the encoded string before the actual byte[] data. We use the "varint" format in order to optimize the case of short strings.
+-- strings are encoded in UTF-8 and are stored writing the length (as varint) of the encoded string before the actual byte[] data
 -- byte arrays are encoded by writing the raw data, prependend by a varint which represents the length of the array
--- integers are always unsigned and keep 4 bytes
--- longs are always unsigned and keep 4 bytes
+-- integers are always signed and keep 4 bytes
+-- longs are always signed and keep 8 bytes
 -- timestamps are encoding storing a number of millis since the epoch, as long, and so take 8 bytes
+-- varint are encoded using the usual variable integer format
+-- varlong are encoded using the usual variable integer format, extended to support 64bit longs
 
 
 ## Record serialization
 
 For each logical record, that is a Map<String,Object> the corrisponding (byte[], byte[])  representation is:
-- key: the concatencation of the serialized values of the primary key columns
+- key: the concatenation of the serialized values of the primary key columns
 - value: the sequence of values which are not in the primary key
 
 For each Column in the table we keep and internal ID (serialPosition), which is assigned when the column is added to the table. These ids are never recycled, even in case of drop/add of the same column "name".
 
 For each field in the value:
-- a varint which represent the ID of the column
+- a varint which represent the ID of the column (see the serialPosition field of the Column definition)
 - the serialized value for the column
 
+Notes:
 * null values in primary key are not allowed
 * null values in the value are not written
 
