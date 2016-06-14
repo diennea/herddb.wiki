@@ -53,7 +53,7 @@ The schema of a table is serialized as follows:
 - for each column:
 -- column: Column metadata
 
-** Column metadata serialized format
+## Column metadata serialized format
 
 Metadata about a column are stored as follows:
 - columnName: string
