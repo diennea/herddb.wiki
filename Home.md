@@ -1,13 +1,16 @@
 # What is HerdDB ?
 
-HerdDB is a distributed Database, data is distributed among a cluster of server without the need of a shared storage.
-HerdDB primary language is SQL and clients are encouraged to use both the JDBC Driver API and the low level API.
-HerdDB is embeddable in any Java Virtual Machine, each node will access without network to local data.
-HerdDB replication functions are built upon Apache ZooKeeper and Apache BookKeeper projects.
+HerdDB is a **distributed Database**, data is distributed among a cluster of server **without the need of a shared storage**.
 
-HerdDB is very similar to NoSQL databases, in fact at the Low level is it basically a key-value DB with an SQL abstraction layer which enables every user to leverage existing known-how and to port existing applications to HerdDB.
+HerdDB primary language is **SQL** and clients are encouraged to use both the JDBC Driver API and the low level API.
 
-HerdDB has been designed for fast "writes" and for primary key read/update data access patterns. 
+HerdDB is **embeddable** in any Java Virtual Machine, each node will access without network to local data.
+
+HerdDB replication functions are built upon **Apache ZooKeeper** and **Apache BookKeeper** projects.
+
+HerdDB is very similar to NoSQL databases, in fact at the Low level is it basically a **key-value DB** with an SQL abstraction layer which enables every user to leverage existing known-how and to port existing applications to HerdDB.
+
+*HerdDB has been designed for fast "writes" and for primary key read/update data access patterns.*
 
 ## Basic concepts
 
