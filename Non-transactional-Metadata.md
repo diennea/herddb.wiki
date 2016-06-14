@@ -9,7 +9,7 @@ Metadata which fall into this case are:
 - definition of the nodes which form the cluster
 - definition of the role of each node in respect to each tablespace (who is leader? who is replica?)
 
-On a distributed setup (cluster) metadata are stored on ZooKeeper which acts the role of managing the global consensus of this special metadata. On a single machine setup these metadata are stored on local disk and are managed using simple local locks.
+On a distributed setup (cluster) metadata are stored on **Apache ZooKeeper** which acts the role of managing the global consensus of this special metadata. On a single machine setup these metadata are stored on local disk and are managed using simple local locks.
 
 On ZooKeeper the cluster relies on a base path (defaults to '/herddb') and creates child nodes for each type of metadata
 
