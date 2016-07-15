@@ -21,4 +21,21 @@ Tablespace DDL statements can be executed on any node, not only on replicas
 
 Note: property names are not case sensitive. Tablespace names and Node IDs are case sensitive
 
+## Examples
 
+    CREATE TABLESPACE 'mytablespace'
+
+    CREATE TABLESPACE 'mytablespace','leader:server1','wait:60000'
+
+    ALTER TABLESPACE 'mytablespace','expectedreplicacount:5'
+
+
+## Troubleshoting
+
+You can inspect the SYSTABLESSPACES table and the SYSTABLESPACEREPLICASTATE table in order to see the actual status of the system.
+This virtual tables can be queried on any tablespace, and thus on any node.
+Remember that every node has a special tablespace which has the nodeid as name, this way you can redirect your queries to a specific node of the cluster, because the SQL client connects to the 'leader' node of the specified tablespace for each SQL statement.
+
+    SELECT * FROM SYSTABLESPACES
+
+    SELECT * FROM SYSTABLESPACEREPLICASTATE
