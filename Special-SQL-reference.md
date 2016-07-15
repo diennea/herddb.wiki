@@ -2,8 +2,11 @@ Custom SQL reference
 
 This page covers SQL reference for custom SQL syntax for Herd specific model
 
-CREATE TABLESPACE TABLESPACENAME,'property:value','property:value'....
-ALTER TABLESPACE TABLESPACENAME,'property:value','property:value'....
+## TableSpace DDL Syntax
+
+**CREATE TABLESPACE** TABLESPACENAME,'property:value','property:value'....
+
+**ALTER TABLESPACE** TABLESPACENAME,'property:value','property:value'....
 
 Supported properties
 - leader: the ID of the node which is designed as 'leader' for the tablespace
@@ -12,6 +15,10 @@ Supported properties
 - wait: time to wait in milliseconds for the leader of the tablespace to start the tablespace (available only for the CREATE TABLESPACE COMMAND)
 
 
+If you create a tablespace and do not set a leader the leader will be the node which executes the statement
+
+Tablespace DDL statements can be executed on any node, not only on replicas
 
 Note: property names are not case sensitive. Tablespace names and Node IDs are case sensitive
+
 
