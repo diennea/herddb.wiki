@@ -1,6 +1,6 @@
 # Getting started
 
-HerdDB has born to be a JVM Embedded database, so maybe the best option to start playing with it with a Java program.
+HerdDB has born to be a JVM-Embedded database, so maybe the best option to start playing with it with a Java program.
 Actually only the JDBC API is in use in production and the "internal" API is very likely to change from version to version.
 
     try (HerdDBEmbeddedDataSource dataSource = new HerdDBEmbeddedDataSource();) {
@@ -13,3 +13,14 @@ Actually only the JDBC API is in use in production and the "internal" API is ver
                             ps.executeUpdate();
                     } 
     }
+
+# Running HerdDB server
+
+You can start by using [docker](https://github.com/diennea/herddb/tree/master/herddb-docker).
+
+Or just download a release, unzip the package and run
+    bin/service server start
+    tail -f server.server.log
+
+In order to use the command line interface use
+    bin/herddb-cli.sh -x jdbc:herddb:server:$(hostname):7000 -q "select * from sysnodes"
