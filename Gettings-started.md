@@ -24,3 +24,15 @@ Or just download a release, unzip the package and run
 
 In order to use the command line interface use
     bin/herddb-cli.sh -x jdbc:herddb:server:$(hostname):7000 -q "select * from sysnodes"
+
+or to use the interactive console:
+    bin/herddb-cli.sh -x jdbc:herddb:server:$(hostname):7000 -sc
+
+This way you will connect to HerdDB using the JDBC driver and the JDBC URL: `jdbc:herddb:server:myserver.name:7000`
+
+    try (Connection connection = DriverManager.getConnection("jdbc:herddb:server:localhost:7000?", "myuser", "mypassword");
+                        Statement statement = connection.createStatement();
+                        ResultSet rs = statement.executeQuery("SELECT * FROM SYSTABLES")) {
+                    assertTrue(rs.next());
+                }
+
