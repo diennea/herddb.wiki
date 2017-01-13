@@ -34,5 +34,5 @@ This way you will connect to HerdDB using the JDBC driver and the JDBC URL: `jdb
                         Statement statement = connection.createStatement();
                         ResultSet rs = statement.executeQuery("SELECT * FROM SYSTABLES")) {
                     assertTrue(rs.next());
-                }
+    }
 
