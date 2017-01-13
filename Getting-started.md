@@ -38,3 +38,9 @@ This way you will connect to HerdDB using the JDBC driver and the JDBC URL: `jdb
                     assertTrue(rs.next());
     }
 
+If you need to setup a datasource you should at least use:
+
+* JDBC Driver: *herddb.jdbc.Driver*
+* JDBC URL: *jdbc:herddb:server:$(hostname):7000*
+* Default username: *sa*
+* Default password: *hdb*
