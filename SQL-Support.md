@@ -38,4 +38,7 @@ Other notes:
 - PrimaryKey access is the best data access path
 - When a DML statement spans multiple columns the selection is performed in transaction and then the mutation on each row (READ_COMMITTED semantics, not REPEATABLE_READ or SERIALIZABLE)
 - Every column is NULLABLE, except from the columns in the PK
-- There is no constraint on string lengh (syntax is supported only for supporting existing scripts)
+- There is no constraint on string length (syntax is supported only for supporting existing scripts)
+- Joins are very limited and are alwayes performed using a simple nested-loop algorithm
+
+We will be very pleased to add any requested feature, just file an issue on the GitHub bugtracker
