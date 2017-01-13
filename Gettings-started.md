@@ -18,7 +18,7 @@ Actually only the JDBC API is in use in production and the "internal" API is ver
 
 You can start by using [docker](https://github.com/diennea/herddb/tree/master/herddb-docker).
 
-Or just download a release, unzip the package and run
+Or just download a [release](https://github.com/diennea/herddb/releases), unzip the package and run
     bin/service server start
     tail -f server.server.log
 
