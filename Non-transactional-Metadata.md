@@ -23,6 +23,7 @@ For each tablespace metadata there is a ZK node /herddb/tablespaces/TABLESPACENA
 - number of replicas: int
 - for each replica:
 -- nodeId: string
+-- maxLeaderInactivityTime: long
 
 ## Node metadata
 
