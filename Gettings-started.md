@@ -13,6 +13,3 @@ Actually only the JDBC API is in use in production and the "internal" API is ver
                             ps.executeUpdate();
                     } 
     }
-
-`    }`
-`
