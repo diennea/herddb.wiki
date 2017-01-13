@@ -23,9 +23,11 @@ Or just download a [release](https://github.com/diennea/herddb/releases), unzip 
     tail -f server.server.log
 
 In order to use the command line interface use
+
     bin/herddb-cli.sh -x jdbc:herddb:server:$(hostname):7000 -q "select * from sysnodes"
 
 or to use the interactive console:
+
     bin/herddb-cli.sh -x jdbc:herddb:server:$(hostname):7000 -sc
 
 This way you will connect to HerdDB using the JDBC driver and the JDBC URL: `jdbc:herddb:server:myserver.name:7000`
