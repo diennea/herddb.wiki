@@ -24,6 +24,7 @@ Maybe you will have to set server.maxmemory.reference in order to put a manual l
 # General JVM tuning configuration suggestions
 
 1) Do not swap. Databases never swap. Give RAM to the SO and to the JVM
+
 2) Use -Xms = -Xmx
+
 3) Tune your GC! and your memory limits
-4) Maybe you will have to tune the max direct limit size
