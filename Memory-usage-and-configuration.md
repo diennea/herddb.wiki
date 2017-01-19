@@ -16,6 +16,20 @@ There is a global threshold, overallMaximumLimit =  server.maxmemory.reference *
 
 First we try to unload clean pages, if it is not enough HerdDB will perform a checkpoint in order to make all "dirty" pages become 'clean' and let the memory watcher release resources,
 
+# Transactions and use of memory
+
+At the current version all the temporary buffers for transactions are held in memory and are not accounted in the per-table memory usage. It is not possible to reclaim such space.
+
+# Weak References and caches
+
+HerdDB internally is like a key-value map in which the key is the serialized version of the PK of the table and the value is the serialized version of the remaining part of the record. In order to perform queries data must be deserialized and it is kept in deserialized form in order to boost performances.
+This deserialized version is kept in memory using Java Weak References, this way the GC can release this kind of resources if needed
+
+# Temporary resultsets
+
+By default ResultSets are held in memory on the server side, if the number of logical records exceeds a threshold (server.disk.swap.max.records, it default to 5000) the resultset gets swapped to disk and compressed.
+
+
 # Embedding HerdDB in your JVM
 
 If you are going to embed HerdDB in your application you should take into account that memory is shared, so you will have to tune your JVM by mixing the DB work with your application specific work.
