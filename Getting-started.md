@@ -46,3 +46,23 @@ If you need to setup a datasource you should at least use this properties:
 * Default password: *hdb*
 
 The standalone JDBC Driver is named: *herddb-jdbc-VERSION-uber.jar* and it contains the HerdDB client runtime and all the needed dependencies (like Netty and ZookKeeper)
+
+# Setup your first cluster
+
+In order to setup your first cluster you need a ZooKeeper server. If you want to start a standalone ZooKeeper just for playing you can use the following command
+
+    bin/service zookeeper start
+
+Then you have to configure HerdDB and change server.mode in conf/server.properties
+    
+    server.mode=cluster
+
+By default the server will start an embedded Apache BookKeeper server (Bookie)
+
+The JDBC connection string now will be jdbc:herddb:zookeeper:localhost:2181
+
+This is the CLI:
+        bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181 -sc
+
+Now unzip the distribution zip in another directory and change server.mode to conf/server.properties again and start the new node
+
