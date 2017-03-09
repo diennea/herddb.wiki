@@ -19,6 +19,7 @@ Actually only the JDBC API is in use in production and the "internal" API is ver
 You can start by using [docker](https://github.com/diennea/herddb/tree/master/herddb-docker).
 
 Or just download a [release](https://github.com/diennea/herddb/releases), unzip the package and run
+
     bin/service server start
     tail -f server.server.log
 
@@ -62,6 +63,7 @@ By default the server will start an embedded Apache BookKeeper server (Bookie)
 The JDBC connection string now will be jdbc:herddb:zookeeper:localhost:2181
 
 This is the CLI:
+
         bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181 -sc
 
 Now unzip the distribution zip in another directory and change server.mode to conf/server.properties again and start the new node
