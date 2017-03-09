@@ -21,7 +21,7 @@ You can start by using [docker](https://github.com/diennea/herddb/tree/master/he
 Or just download a [release](https://github.com/diennea/herddb/releases), unzip the package and run
 
     bin/service server start
-    tail -f server.server.log
+    tail -f server.service.log
 
 In order to use the command line interface use
 
