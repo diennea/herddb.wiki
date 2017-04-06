@@ -29,7 +29,7 @@ By default ResultSets are held in memory on the server side, if the number of lo
 # Embedding HerdDB in your JVM
 
 If you are going to embed HerdDB in your application you should take into account that memory is shared, so you will have to tune your JVM by mixing the DB work with your application specific work.
-Maybe you will have to set sserver.memory.max.limit in order to put a manual limit on the heap used by the database.
+Maybe you will have to set server.memory.max.limit in order to put a manual limit on the heap used by the database.
 
 # General JVM tuning configuration suggestions
 
