@@ -2,23 +2,19 @@
 
 Use the following configuration properties to configure the usage of Heap.
 
-* server.memstore.table.limit: maximum amount of memory (in bytes) used for a single table. it defaults to 300 MB
+* server.memory.max.limit: maximum amount of memory (in bytes) used by HerdDB. It defaults to maximum heap size configured on the JVM.
 
-* server.memstore.globallimit.hi: hi watermark on memory usage. calculated as percent on server.maxmemory.reference, it defaults to 40%
+* server.memory.data.limit: maximum amount of memory (in bytes) used for buffer data. If not configured will default to 30% of maximum memory available.
 
-* server.memstore.globallimit.low: low watermark on memory usage. calculated as percent on the high watermark
+* server.memory.pk.limit: same as 'server.memory.data.limit' but stores primary key index data. If not configured will default to 20% of maximum memory available.
 
-* server.maxmemory.reference: overall limit on memory usage. it defaults to maximum heap size configured on the JVM
+* server.memory.planscache.limit: maximum memory used to cache parsed query plans. It defaults to 50MB.
 
-So there is a per-table limit, above that limit 'clean' data loaded in memory will be unloaded. This will prevent your table to be fully loaded in memory during a full table scan.
-
-There is a global threshold, overallMaximumLimit =  server.maxmemory.reference * server.memstore.globallimit.hi / 100, when the JVM reports an total heap usage above this threshold HerdDB will start to try to reclaim resources as long as the memory usage does not reach a lower watermark, calculated as overallMaximumLimit * server.memstore.globallimit.low / 100.
-
-First we try to unload clean pages, if it is not enough HerdDB will perform a checkpoint in order to make all "dirty" pages become 'clean' and let the memory watcher release resources,
+So there are two main memory areas dedicated to stored data and PK buffering: this prevent that full table scans impact on primary keys operations.
 
 # Transactions and use of memory
 
-At the current version all the temporary buffers for transactions are held in memory and are not accounted in the per-table memory usage. It is not possible to reclaim such space.
+At the current version all the temporary buffers for transactions are held in memory and are not accounted in the  memory usage. It is not possible to reclaim such space.
 
 # Weak References and caches
 
@@ -33,7 +29,7 @@ By default ResultSets are held in memory on the server side, if the number of lo
 # Embedding HerdDB in your JVM
 
 If you are going to embed HerdDB in your application you should take into account that memory is shared, so you will have to tune your JVM by mixing the DB work with your application specific work.
-Maybe you will have to set server.maxmemory.reference in order to put a manual limit on the heap used by the database.
+Maybe you will have to set sserver.memory.max.limit in order to put a manual limit on the heap used by the database.
 
 # General JVM tuning configuration suggestions
 
