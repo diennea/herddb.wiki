@@ -6,7 +6,7 @@ This bench compares the throughput of HerdDB BETA2 and Mysql 5.6.32 on different
 
 You will find the my.cnf and memory configuration used for HerdDB and Mysql in the footnotes. 
 
-Please note that this bench has been used as a tool for the development of HerdDB and a more scientific analysis/real-world data approach is needed to correlate the results to real-world scenarios. For example, the access pattern of your application may differ heavily from the cases checked by the bench.
+Please note that this bench has been used as a tool for the development of HerdDB and a more scientific analysis/real-world data approach is needed to correlate the results to real-world scenarios. For example, the access pattern of your application may differ heavily from the ones used in the benches.
 
 ## Results
 
@@ -21,7 +21,7 @@ workloadC SSD | 20026 | 27249 | 100% READ
 workloadD SSD | 19015 | 22074 | 95% READ (latest rows) - 5% INSERT
 workloadE SSD | 1480 | 6339 | 95% SCAN (short range of records)  - 5% INSERT
 workloadF SSD | 8056 | 10059 | 50% READ - 50% READ,MODIFY,WRITE
-workload ems1 SSD | 8329 | 7522 | 32% INSERT - 64% UPDATE - 4% READ
+workloadems1 SSD | 8329 | 7522 | 32% INSERT - 64% UPDATE - 4% READ
 
 Data saved on HDD (in ops/sec using 200 thread parallelism):
 
@@ -34,7 +34,7 @@ workloadC HDD | 19619 | 25137 | 100% READ
 workloadD HDD | 16711 | 9181 | 95% READ (latest rows) - 5% INSERT
 workloadE HDD | 1485 | 5333 | 95% SCAN (short range of records)  - 5% INSERT
 workloadF HDD | 1647 | n/a | 50% READ - 50% READ,MODIFY,WRITE
-workload ems1 HDD | 1856 | n/a | 32% INSERT - 64% UPDATE - 4% READ
+workloadems1 HDD | 1856 | n/a | 32% INSERT - 64% UPDATE - 4% READ
 
 ## Configuration files
 
@@ -165,7 +165,7 @@ HerdDB setenv.sh
 ```
 # Basic Environment and Java variables
 
-JAVA_HOME=/usr/java/current8/
+JAVA_HOME=/usr/java/jdk1.8.0_121/
 JAVA_OPTS="-XX:+UseG1GC -Duser.language=en -Xmx8g -Xms8g -XX:+AggressiveOpts -XX:+UseFastAccessorMethods -Djava.net.preferIPv4Stack=true -XX:MaxDirectMemorySize=4g -Djava.util.logging.config.file=conf/logging.properties"
 
 if [ -z "$JAVA_HOME" ]; then
