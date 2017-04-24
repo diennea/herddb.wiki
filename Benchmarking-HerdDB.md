@@ -31,3 +31,68 @@ vim /opt/herddb/bin/setenv.sh
 ### YCSB
 
 [install](https://github.com/brianfrankcooper/YCSB#getting-started)
+
+## Test Bed
+
+To perform the out-of-the-box workloads you need to create a table inside HerdDB and provide a valid jdbc connection to YCSB.
+
+Use the HerdDB cli to create an YCSB valid table:
+```
+./bin/herddb-cli.sh -sc
+herd: CREATE TABLE usertable ( YCSB_KEY VARCHAR(191) NOT NULL, FIELD0 STRING, FIELD1 STRING, FIELD2 STRING, FIELD3 STRING, FIELD4 STRING, FIELD5 STRING, FIELD6 STRING, FIELD7 STRING, FIELD8 STRING, FIELD9 STRING, PRIMARY KEY (YCSB_KEY));
+```
+
+Create a YCSB jdbc configuration file (eg. jdbc-binding/herd.properties) and copy the herddb jdbc driver in the YCSB installation:
+
+```
+db.driver=herddb.jdbc.Driver
+db.url=jdbc:herddb:server:127.0.0.1:7000
+db.user=sa
+db.passwd=hdb
+```
+
+```
+cp /PATHTOHERD/herddb-jdbc-*.jar jdbc-binding/
+```
+
+## Run the Benchmark
+
+Each benchmark have two phases:
+1. upload the test data to DB
+2. execute the bench
+
+### Loading test data
+```
+./bin/ycsb load jdbc -P workloads/workloada -P jdbc-binding/herd.properties -cp jdbc-binding/herddb-jdbc-*.jar -threads 200 -s > workloada_load.txt
+```
+
+### Execute the bench
+```
+./bin/ycsb run jdbc -P workloads/workloada -P jdbc-binding/herd.properties -cp jdbc-binding/herddb-jdbc-*.jar -threads 200 -s > workloada_run.txt
+```
+
+The results will be available at workloada_run.txt:
+```
+[OVERALL], RunTime(ms), 100416.0
+[OVERALL], Throughput(ops/sec), 9958.572339069471
+[READ], Operations, 499450.0
+[READ], AverageLatency(us), 3718.303457803584
+[READ], MinLatency(us), 247.0
+[READ], MaxLatency(us), 1003519.0
+[READ], 95thPercentileLatency(us), 6111.0
+[READ], 99thPercentileLatency(us), 10263.0
+[READ], Return=OK, 499450
+[UPDATE], Operations, 500550.0
+[UPDATE], AverageLatency(us), 15606.28137249026
+[UPDATE], MinLatency(us), 2060.0
+[UPDATE], MaxLatency(us), 980479.0
+[UPDATE], 95thPercentileLatency(us), 18767.0
+[UPDATE], 99thPercentileLatency(us), 216191.0
+[UPDATE], Return=OK, 500550
+```
+
+### Tweak the bench
+To run test on more data or to use a custom workload you may want to edit the workload/workloadX files and/or create a custom workload file.
+
+### More resources
+See the [YCSB documentation](https://github.com/brianfrankcooper/YCSB/wiki/Running-a-Workload)
