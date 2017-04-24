@@ -2,39 +2,39 @@ See [this page](https://github.com/diennea/herddb/wiki/Benchmarking-HerdDB) for 
 
 ### Tools and system used
 
-This bench compares the throughput of HerdDB BETA2 and Mysql 5.6.32 on different disk subsystems (SSD and SAS 15K HDD). To maintain repeatable results each bench has been performed multiple times on the same machine (CentOS 7 physical machine with 32GB of RAM and 8 CPU cores) starting each time with a new table. The data-set can be fully saved in-memory by both applications (1000000 recordcount and operationcount).
-
-You will find the my.cnf and memory configuration used for HerdDB and Mysql in the footnotes. 
+This bench compares the throughput of **HerdDB BETA2** and **Mysql 5.6.32** on different disk subsystems (SSD and SAS 15K HDD). To maintain repeatable results each bench has been performed multiple times on the same machine (CentOS 7 physical machine with 32GB of RAM and 8 CPU cores) starting each time with an empty table. The data-set can be fully saved in-memory by both applications (1000000 recordcount and operationcount).
 
 Please note that this bench has been used as a tool for the development of HerdDB and a more scientific analysis/real-world data approach is needed to correlate the results to real-world scenarios. For example, the access pattern of your application may differ heavily from the ones used in the benches.
+
+You will find the my.cnf and other configuration files used for HerdDB, YCSB and Mysql in the footnotes. 
 
 ## Results
 
 Data saved on SSD (in ops/sec using 200 thread parallelism):
 
-Workload | HERD BETA2 | MSYQL 5.6.32 | notes
---- | --- | --- | ---
-load phase SSD | 7980 | 4538 | 100% INSERT
-workloadA SSD | 9867 | 12024 | 50% READ - 50% UPDATE
-workloadB SSD | 18101 | 23686 | 95% READ - 5% UPDATE
-workloadC SSD | 20026 | 27249 | 100% READ
-workloadD SSD | 19015 | 22074 | 95% READ (latest rows) - 5% INSERT
-workloadE SSD | 1480 | 6339 | 95% SCAN (short range of records)  - 5% INSERT
-workloadF SSD | 8056 | 10059 | 50% READ - 50% READ,MODIFY,WRITE
-workloadems1 SSD | 8329 | 7522 | 32% INSERT - 64% UPDATE - 4% READ
+Workload | HERD BETA2 | MSYQL 5.6.32 | % ratio | notes
+--- | --- | --- | --- | ---
+load phase SSD | 7980 | 4538 | 176 | 100% INSERT
+workloadA SSD | 9867 | 12024 | 82 | 50% READ - 50% UPDATE
+workloadB SSD | 18101 | 23686 | 76 | 95% READ - 5% UPDATE
+workloadC SSD | 20026 | 27249 | 73 | 100% READ
+workloadD SSD | 19015 | 22074 | 86 | 95% READ (latest rows) - 5% INSERT
+workloadE SSD | 1480 | 6339 | 23 | 95% SCAN (short range of records)  - 5% INSERT
+workloadF SSD | 8056 | 10059 | 80 | 50% READ - 50% READ,MODIFY,WRITE
+workloadems1 SSD | 8329 | 7522 | 111 | 32% INSERT - 64% UPDATE - 4% READ
 
 Data saved on HDD (in ops/sec using 200 thread parallelism):
 
-Workload | HERD BETA2 | MSYQL 5.6.32 | notes
---- | --- | --- | ---
-load phase HDD | 1985| 478 | 100% INSERT
-workloadA HDD | 1768 | 976 | 50% READ - 50% UPDATE
-workloadB HDD | 16515 | 9318 | 95% READ - 5% UPDATE
-workloadC HDD | 19619 | 25137 | 100% READ
-workloadD HDD | 16711 | 9181 | 95% READ (latest rows) - 5% INSERT
-workloadE HDD | 1485 | 5333 | 95% SCAN (short range of records)  - 5% INSERT
-workloadF HDD | 1647 | n/a | 50% READ - 50% READ,MODIFY,WRITE
-workloadems1 HDD | 1856 | n/a | 32% INSERT - 64% UPDATE - 4% READ
+Workload | HERD BETA2 | MSYQL 5.6.32 | % ratio |notes
+--- | --- | --- | --- | ---
+load phase HDD | 1985| 465 | 427 | 100% INSERT
+workloadA HDD | 1768 | 942 | 188 | 50% READ - 50% UPDATE
+workloadB HDD | 16515 | 9215 | 179 | 95% READ - 5% UPDATE
+workloadC HDD | 19619 | 25671 | 76 | 100% READ
+workloadD HDD | 16711 | 9531 | 175 | 95% READ (latest rows) - 5% INSERT
+workloadE HDD | 1485 | 5831 | 25 | 95% SCAN (short range of records)  - 5% INSERT
+workloadF HDD | 1647 | 1002 | 164 | 50% READ - 50% READ,MODIFY,WRITE
+workloadems1 HDD | 1856 | n/a | n/a | 32% INSERT - 64% UPDATE - 4% READ
 
 ## Configuration files
 
