@@ -15,8 +15,8 @@ You will need both herddb and YCSB installed to test HerdDB performance.
 
 Download a release packer of herd and unzip it
 
-`mkidr /opt/herddb
-unzip herd-services-X.X.X.zip /opt/herddb/`
+`mkidr /opt/herddb`
+`unzip herd-services-X.X.X.zip /opt/herddb/`
 
 You may want to configure the jdk and memory usage of the server:
 
