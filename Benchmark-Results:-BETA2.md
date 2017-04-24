@@ -6,11 +6,11 @@ This bench compares the throughput of HerdDB BETA2 and Mysql 5.6.32 on different
 
 You will find the my.cnf and memory configuration used for HerdDB and Mysql in the footnotes. 
 
-Please note that this bench has been only used as a tool in the development of HerdDB and a more scientific analysis/real-world data approach is needed to use the results. For example, the access pattern of your application may differ heavily from the cases checked by the bench.
+Please note that this bench has been used as a tool for the development of HerdDB and a more scientific analysis/real-world data approach is needed to correlate the results to real-world scenarios. For example, the access pattern of your application may differ heavily from the cases checked by the bench.
 
 ## Results
 
-Data saved on SSD (in ops/sec with 200 thread parallelism):
+Data saved on SSD (in ops/sec using 200 thread parallelism):
 
 Workload | HERD BETA2 | MSYQL 5.6.32 | notes
 --- | --- | --- | ---
@@ -23,13 +23,13 @@ workloadE SSD | 1480 | 6339 | 95% SCAN (short range of records)  - 5% INSERT
 workloadF SSD | 8056 | 10059 | 50% READ - 50% READ,MODIFY,WRITE
 workload ems1 SSD | 8329 | 7522 | 32% INSERT - 64% UPDATE - 4% READ
 
-Data saved on HDD (in ops/sec with 200 thread parallelism):
+Data saved on HDD (in ops/sec using 200 thread parallelism):
 
 Workload | HERD BETA2 | MSYQL 5.6.32 | notes
 --- | --- | --- | ---
 load phase HDD | 1985| 478 | 100% INSERT
 workloadA HDD | 1768 | 976 | 50% READ - 50% UPDATE
-workloadB HDD | 13814| 9318 | 95% READ - 5% UPDATE
+workloadB HDD | 16515 | 9318 | 95% READ - 5% UPDATE
 workloadC HDD | 19619 | 25137 | 100% READ
 workloadD HDD | 16711 | 9181 | 95% READ (latest rows) - 5% INSERT
 workloadE HDD | 1485 | 5333 | 95% SCAN (short range of records)  - 5% INSERT
