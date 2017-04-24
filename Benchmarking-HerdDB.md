@@ -13,14 +13,18 @@ YCSB comes with 6 out of the box workloads, each testing a different common use 
 
 You will need both herddb and YCSB installed to test HerdDB performance.
 
-Download a release packer of herd and unzip it
+Download a release pack of herd and unzip it
 
-`mkidr /opt/herddb`
-`unzip herd-services-X.X.X.zip /opt/herddb/`
+```
+mkidr /opt/herddb
+unzip herd-services-X.X.X.zip /opt/herddb/
+```
 
 You may want to configure the jdk and memory usage of the server:
 
-`vim /opt/herddb/bin/setenv.sh`
+```
+vim /opt/herddb/bin/setenv.sh
+```
 * edit the JAVA_HOME properties
 * edit the JAVA_OPTS properties (set the memory with -Xmx, -Xms options)
 
