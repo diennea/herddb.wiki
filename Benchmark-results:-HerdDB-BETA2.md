@@ -34,7 +34,7 @@ workloadC HDD | 19619 | 25671 | 76 | 100% READ
 workloadD HDD | 16711 | 9531 | 175 | 95% READ (latest rows) - 5% INSERT
 workloadE HDD | 1485 | 5831 | 25 | 95% SCAN (short range of records)  - 5% INSERT
 workloadF HDD | 1647 | 1002 | 164 | 50% READ - 50% READ,MODIFY,WRITE
-workloadems1 HDD | 1856 | n/a | n/a | 32% INSERT - 64% UPDATE - 4% READ
+workloadems1 HDD | 1856 | 534 | 348 | 32% INSERT - 64% UPDATE - 4% READ
 
 ## Configuration files
 
