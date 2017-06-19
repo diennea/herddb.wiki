@@ -1,4 +1,4 @@
-See [this page](https://github.com/diennea/herddb/wiki/Benchmarking-HerdDB) for more details about the tool used (YCSB) and how to reproduce the bench
+See [this page](https://github.com/diennea/herddb/wiki/Benchmark-HerdDB:-YCSB-usage) for more details about the tool used (YCSB) and how to reproduce the bench
 
 ### Tools and system used
 
