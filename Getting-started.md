@@ -31,6 +31,14 @@ or to use the interactive console:
 
     bin/herddb-cli.sh -x jdbc:herddb:server:$(hostname):7000 -sc
 
+or to see an overview using the Web UI open your browser at
+
+    http://localhost:9845/ui/#/home?url=jdbc:herddb:server:localhost:7000
+
+remember to check your log file service.server.log
+
+    tail -f service.server.log
+
 This way you will connect to HerdDB using the JDBC driver and the JDBC URL: `jdbc:herddb:server:myserver.name:7000`
 
     try (Connection connection = DriverManager.getConnection("jdbc:herddb:server:localhost:7000?", "myuser", "mypassword");
