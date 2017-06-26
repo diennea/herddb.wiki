@@ -14,7 +14,7 @@ HerdDB can be tuned to produce checkpoints as fast as possible or as clean as po
 * server.checkpoint.page.fill.min.threshold: minimum byte fill percentage at which a pages will be considered for rebuild during a checkpoint. This value must be between 0 and 1.0, defaults to 0.75.
 
 ## Limiting checkpoint duration
-The best way to limit checkpoint duration is tune the parameter 'server.checkpoint.page.dirty.max.threshold' an higher value will produce longer but cleaner checkpoints.
+The best way to limit checkpoint duration is tune the parameter 'server.checkpoint.page.dirty.max.threshold': lower values will produce longer but cleaner checkpoints.
 
 Checkpoint duration can be limited by the 'server.checkpoint.duration' parameter too but be aware that configuring this parameter to small values could impact performances on the long run increasing pages pollution with dirty not reclaimed records: in many cases is safer to configure a wider dirty page threshold.
 
