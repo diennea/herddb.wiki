@@ -190,7 +190,7 @@ server.mode=standalone
 # if you leave host empty a discovery of the local name will be attempted
 server.host=
 # if you leave port to zero at every boot a random port will be used
-server.port=7001
+server.port=7000
 
 # id of the node in the cluster
 # when empty the system will choose a random id and write it to server.data.dir/nodeid file
