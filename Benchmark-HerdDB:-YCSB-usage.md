@@ -41,6 +41,11 @@ Use the HerdDB cli to create an YCSB valid table:
 ./bin/herddb-cli.sh -sc
 herd: CREATE TABLE usertable ( YCSB_KEY VARCHAR(191) NOT NULL, FIELD0 STRING, FIELD1 STRING, FIELD2 STRING, FIELD3 STRING, FIELD4 STRING, FIELD5 STRING, FIELD6 STRING, FIELD7 STRING, FIELD8 STRING, FIELD9 STRING, PRIMARY KEY (YCSB_KEY));
 ```
+for YCSB 0.14.0 or later you should use the following instead:
+```
+./bin/herddb-cli.sh -sc
+herd: CREATE TABLE usertable ( YCSB_KEY TEXT NOT NULL, FIELD0 STRING, FIELD1 STRING, FIELD2 STRING, FIELD3 STRING, FIELD4 STRING, FIELD5 STRING, FIELD6 STRING, FIELD7 STRING, FIELD8 STRING, FIELD9 STRING, PRIMARY KEY (YCSB_KEY));
+```
 
 Create a YCSB jdbc configuration file (eg. jdbc-binding/herd.properties) and copy the herddb jdbc driver in the YCSB installation:
 
