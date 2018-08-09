@@ -33,8 +33,10 @@ This is the list of system tables which contain data global data:
 * *sysindexes*: list of indexed columns of a table
 * *systablestats*: runtime statistics of a table
 * *systransactions*: running transactions on a tablespace
+* *syslogstatus*: position in the commit log (useful to see if a follower is in sync with the leader)
 
 ## Node-aware System tables
 * *sysclients*: current connections
 * *sysconfig*: current node configuration
+* *sysstatements*: current running statements in the node
 
