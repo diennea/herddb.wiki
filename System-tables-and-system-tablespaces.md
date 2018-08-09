@@ -30,7 +30,8 @@ This is the list of system tables which contain data global data:
 
 * *systables*: list of tables of a tablespaces
 * *syscolumns*: list of columns of a table
-* *sysindexes*: list of indexed columns of a table
+* *sysindexes*: list of indexed columns of each table
+* *sysindexcolumns*: list of columns of each index
 * *systablestats*: runtime statistics of a table
 * *systransactions*: running transactions on a tablespace
 * *syslogstatus*: position in the commit log (useful to see if a follower is in sync with the leader)
