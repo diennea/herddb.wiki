@@ -58,6 +58,11 @@ From now you can expect:
 
 ## Deploy artifacts to Maven Central
 
+Checklist:
+- You need to have your OSSRH credentials written in settings.xml
+- You need to have a valid GPG Private Key
+
+
 ```
 git checkout $TAG
 mvn release:perform -DreleaseProfiles=ossrh -Darguments='-DskipTests=true' 
