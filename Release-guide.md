@@ -3,6 +3,9 @@
 Set up and cache Github credentials:
 `git push --dry-run`
 
+Ensure you have at least JDK10
+$JAVA_HOME/bin/java --version
+
 ## Cut release branch
 
 - start a the release branch, say you are releasing 0.7.0
@@ -11,8 +14,9 @@ Set up and cache Github credentials:
 BRANCH_NAME=release/0.7
 RELEASE_DEVELOPMENT_VERSION=0.7.1-SNAPSHOT
 RELEASE_VERSION=0.7.0
-TAG=v$RELEASE_VERSION
 MASTER_DEVELOPMENT_VERSION=0.8.0-SNAPSHOT
+TAG=v$RELEASE_VERSION
+JAVA_HOME=/usr/java/current10
 
 git checkout master
 git pull --rebase
