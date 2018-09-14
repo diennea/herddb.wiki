@@ -35,5 +35,6 @@ mvn release:prepare -DautoVersionSubmodules=true  -DreleaseVersion=$RELEASE_VERS
 
 ## Deploy artifacts to Maven Central
 ```
+git checkout $TAG
 mvn release:perform -DreleaseProfiles=ossrh -Darguments='-DskipTests=true' 
 ```
