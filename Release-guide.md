@@ -23,3 +23,7 @@ mvn release:branch -DbranchName=$BRANCH_NAME -DdevelopmentVersion=$MASTER_DEVELO
 
 git checkout $BRANCH_NAME
 mvn release:prepare -DautoVersionSubmodules=true  -DreleaseVersion=$RELEASE_VERSION -Dtag=$TAG  -DdevelopmentVersion=$RELEASE_DEVELOPMENT_VERSION -Darguments='-DskipTests=true' 
+
+## Deploy artifacts to Maven Central
+
+mvn release:perform -DreleaseProfiles=ossrh -Darguments='-DskipTests=true' 
