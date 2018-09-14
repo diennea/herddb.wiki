@@ -1,15 +1,26 @@
 # Release guide
 
-Set up and cache Github credentials:
-`git push --dry-run`
+Assume that your git 'origin' remote is http://github.com/diennea/herddb
+```
+git remote -v
+```
+
+Set up and cache Github credentials (you need to have committer privileges on this repository):
+```
+git checkout master
+git push --dry-run
+```
 
 Ensure you have at least JDK10
-`$JAVA_HOME/bin/java --version`
+```
+$JAVA_HOME/bin/java --version
+```
+
+In case you are performing new major release, for instance you are releasing 0.7.0, so current master should be 0.7.0-SNAPSHOT, new master will be 0.8.0-SNAPSHOT, you will be creating a release/0.7 branch and a v0.7.0 tag
+
+In case you are performing a minor release, for instance you are releasing 0.7.1, you will be starting from release/0.7 branch, with version 0.7.1-SNAPSHOT, new version on that branch will be 0.7.2-SNAPSHOT and at the end you will have a v0.7.1 tag
 
 ## Cut release branch
-
-- start a the release branch, say you are releasing 0.7.0
-- current master should be 0.7.0-SNAPSHOT, new master will be 0.8.0-SNAPSHOT
 
 ```
 BRANCH_NAME=release/0.7
