@@ -1,0 +1,25 @@
+# Release guide
+
+Set up and cache Github credentials:
+`git push --dry-run`
+
+## Cut release branch
+
+- start a the release branch, say you are releasing 0.7.0
+- current master should be 0.7.0-SNAPSHOT, new master will be 0.8.0-SNAPSHOT
+
+BRANCH_NAME=release/0.7
+RELEASE_DEVELOPMENT_VERSION=0.7.1-SNAPSHOT
+RELEASE_VERSION=0.7.0
+TAG=v$RELEASE_VERSION
+MASTER_DEVELOPMENT_VERSION=0.8.0-SNAPSHOT
+
+git checkout master
+git pull --rebase
+mvn release:clean
+mvn release:branch -DbranchName=$BRANCH_NAME -DdevelopmentVersion=$MASTER_DEVELOPMENT_VERSION
+
+## Perform release on the branch
+
+git checkout $BRANCH_NAME
+mvn release:prepare -DautoVersionSubmodules=true  -DreleaseVersion=$RELEASE_VERSION -Dtag=$TAG  -DdevelopmentVersion=$RELEASE_DEVELOPMENT_VERSION -Darguments='-DskipTests=true' 
