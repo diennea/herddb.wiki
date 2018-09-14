@@ -26,6 +26,12 @@ mvn release:clean
 mvn release:branch -DbranchName=$BRANCH_NAME -DdevelopmentVersion=$MASTER_DEVELOPMENT_VERSION
 ```
 
+From now you can expect:
+- on master pom.xml version is MASTER_DEVELOPMENT_VERSION
+- you have a release branch named BRANCH_NAME
+- in BRANCH_NAME pom.xml version is RELEASE_DEVELOPMENT_VERSION
+
+
 ## Perform release on the branch
 
 ```
@@ -33,7 +39,14 @@ git checkout $BRANCH_NAME
 mvn release:prepare -DautoVersionSubmodules=true  -DreleaseVersion=$RELEASE_VERSION -Dtag=$TAG  -DdevelopmentVersion=$RELEASE_DEVELOPMENT_VERSION -Darguments='-DskipTests=true' 
 ```
 
+From now you can expect:
+- in BRANCH_NAME pom.xml version is RELEASE_DEVELOPMENT_VERSION
+- you have a new tag named TAG
+- in TAG version.xml is RELEASE_VERSION
+
+
 ## Deploy artifacts to Maven Central
+
 ```
 git checkout $TAG
 mvn release:perform -DreleaseProfiles=ossrh -Darguments='-DskipTests=true' 
