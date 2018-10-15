@@ -51,6 +51,10 @@ RELEASE_DEVELOPMENT_VERSION=0.7.2-SNAPSHOT
 RELEASE_VERSION=0.7.1
 TAG=v$RELEASE_VERSION
 JAVA_HOME=/usr/java/current10
+
+git checkout $BRANCH_NAME
+git pull
+git push --dry-run
 ```
 
 
