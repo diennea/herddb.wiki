@@ -20,7 +20,7 @@ In case you are performing new major release, for instance you are releasing 0.7
 
 In case you are performing a minor release, for instance you are releasing 0.7.1, you will be starting from release/0.7 branch, with version 0.7.1-SNAPSHOT, new version on that branch will be 0.7.2-SNAPSHOT and at the end you will have a v0.7.1 tag
 
-## Cut release branch
+## Cut release branch (for major releases)
 
 ```
 BRANCH_NAME=release/0.7
@@ -41,6 +41,17 @@ From now you can expect:
 - on master pom.xml version is MASTER_DEVELOPMENT_VERSION
 - you have a release branch named BRANCH_NAME
 - in BRANCH_NAME pom.xml version is RELEASE_DEVELOPMENT_VERSION
+
+
+## Prepare release branch (for minor/point releases)
+
+```
+BRANCH_NAME=release/0.7
+RELEASE_DEVELOPMENT_VERSION=0.7.2-SNAPSHOT
+RELEASE_VERSION=0.7.1
+TAG=v$RELEASE_VERSION
+JAVA_HOME=/usr/java/current10
+```
 
 
 ## Perform release on the branch
