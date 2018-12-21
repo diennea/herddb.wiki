@@ -11,9 +11,9 @@ git checkout master
 git push --dry-run
 ```
 
-Ensure you have at least JDK10
+Ensure you have at least JDK11
 ```
-$JAVA_HOME/bin/java --version
+$JAVA_HOME/bin/java -version
 ```
 
 In case you are performing new major release, for instance you are releasing 0.7.0, so current master should be 0.7.0-SNAPSHOT, new master will be 0.8.0-SNAPSHOT, you will be creating a release/0.7 branch and a v0.7.0 tag
