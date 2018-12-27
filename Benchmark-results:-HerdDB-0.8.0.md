@@ -1,7 +1,6 @@
+A script was developed that using YCSB automatically executes the bench. See [this page]( https://github.com/diennea/herddb/tree/master/ycsb-runner) for more details. 
 
-See [this page]( https://github.com/diennea/herddb/wiki/Benchmark-HerdDB:-YCSB-usage)  for more details about the tool used (YCSB 0.15.0) and how to reproduce the bench.
-
-A script was developed that using YCSB automatically executes the bench. See [this page]( https://github.com/diennea/herddb/tree/master/ycsb-runner)  for more details. 
+For info on YCSB and how to use it to make the bench see [this page]( https://github.com/diennea/herddb/wiki/Benchmark-HerdDB:-YCSB-usage).
 
 ### Tools and system used
 This bench compares the throughput of **HerdDB 0.6.0**, **HerdDB 0.8.0** and **MYSQL 5.7.24** on different disk subsystems (SSD and SAS 15K HDD). To maintain repeatable results each bench has been performed multiple times on the same machine (CentOS 7 physical machine with 32GB of RAM and 8 CPU cores) starting each time with an empty table. The data-set can be fully saved in-memory by both applications (1000000 recordcount and operationcount). All the data regarding HerdDB 0.6.0  is taken from a previously run benchmark.
