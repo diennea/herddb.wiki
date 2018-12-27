@@ -27,7 +27,7 @@ workloadF SSD | 7575 | 11232 | 8058 | 139 | 50% READ - 50% READ,MODIFY,WRITE
 workloadems1 SSD | 8488 | 12247 | 6454 | 190 | 32% INSERT - 64% UPDATE - 4% READ
 
 
-
+![](![bench_ssd](https://user-images.githubusercontent.com/43852233/50474613-f24d4880-09c1-11e9-897b-c2d7c08d95bf.png))
 
 Data saved on HDD (in ops/sec using 200 thread parallelism):
 
