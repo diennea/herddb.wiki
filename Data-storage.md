@@ -109,4 +109,22 @@ Notes:
 * null values in primary key are not allowed
 * null values in the value are not written
 
+# Durability and storage options
+
+Since 0.8.0 you can configure the system in order to tune durability guarantees and how data is written to the OS.
+
+If you are using local storage mode (without BookKeeper) you can configure the txlog with these options:
+- acknowledge writes only after fdatasync (default, this is what you expect from a database)
+- do not perform fdatasync on txlog (okay for tests and for bulk loads)
+- perform fdatasync periodically (is this really useful ? sometimes)
+
+You can also dedide to use Linux O_DIRECT mode in order to write to disks, in some cases this leads to better performances (even x100 on Linux 4 kernels), but sometimes things go worse. You have to try and bench your system.
+
+If you are using BookKeeper you are always guaranteed that writes are persisted durably, there is no way not to fsync.
+
+Regarding *data page* and *index page* writes you can choose to use O_DIRECT mode or normal fdatasync mode.
+
+Please refer to the default configuration file for the list of all knobs
+https://github.com/diennea/herddb/blob/master/herddb-services/src/main/resources/conf/server.properties
+
 
