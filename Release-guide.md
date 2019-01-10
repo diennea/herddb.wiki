@@ -11,7 +11,7 @@ git checkout master
 git push --dry-run
 ```
 
-Ensure you have at least JDK11
+Ensure you have at least JDK11 and Maven 3.6.X
 ```
 $JAVA_HOME/bin/java -version
 mvn -version
