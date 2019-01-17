@@ -1,6 +1,6 @@
 # Release guide
 
-Assume that your git 'origin' remote is http://github.com/diennea/blazingcache
+Assume that your git 'origin' remote is http://github.com/diennea/herddb
 ```
 git remote -v
 ```
@@ -51,7 +51,7 @@ BRANCH_NAME=release/0.7
 RELEASE_DEVELOPMENT_VERSION=0.7.2-SNAPSHOT
 RELEASE_VERSION=0.7.1
 TAG=v$RELEASE_VERSION
-JAVA_HOME=/usr/java/current10
+
 
 git checkout $BRANCH_NAME
 git pull
