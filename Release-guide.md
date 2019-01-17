@@ -1,6 +1,6 @@
 # Release guide
 
-Assume that your git 'origin' remote is http://github.com/diennea/herddb
+Assume that your git 'origin' remote is http://github.com/diennea/blazingcache
 ```
 git remote -v
 ```
@@ -8,6 +8,7 @@ git remote -v
 Set up and cache Github credentials (you need to have committer privileges on this repository):
 ```
 git checkout master
+git status
 git push --dry-run
 ```
 
