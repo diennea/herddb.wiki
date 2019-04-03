@@ -83,3 +83,7 @@ Checklist:
 git checkout $TAG
 mvn release:perform -DreleaseProfiles=ossrh -Darguments='-DskipTests=true' 
 ```
+
+## Create release page on GitHub
+
+On the Releases page upload herddb-services ZIP to the tag and add news and noteworthy for the release
