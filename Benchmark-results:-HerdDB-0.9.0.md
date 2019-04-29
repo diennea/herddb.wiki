@@ -25,5 +25,5 @@ workloadE SSD | 2843| 2740| 5826| 54| 95% SCAN (short range of records)  - 5% IN
 workloadF SSD | 11232 | 11132| 8058 | 131| 50% READ - 50% READ,MODIFY,WRITE
 workloadems1 SSD | 12247 | 12066| 6454 | 190| 32% INSERT - 64% UPDATE - 4% READ
 
-![image](https://user-images.githubusercontent.com/43852233/56892571-540ce480-6a80-11e9-9751-8eba4fb39db0.png)
+![image](https://user-images.githubusercontent.com/43852233/56892643-8cacbe00-6a80-11e9-85e8-f31a82ca1074.png)
 
