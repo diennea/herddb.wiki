@@ -12,6 +12,8 @@ You will find the my.cnf and other configuration files used for HerdDB, YCSB and
 
 ## Results
 
+**Important note:**
+
 Data saved on SSD (in ops/sec using 200 thread parallelism):
 
 Workload | HERD 0.8.0 | HERD 0.9.0 | MSYQL 5.7.24 | % ratio | notes
