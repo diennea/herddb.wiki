@@ -11,3 +11,17 @@ Please note that this bench has been used as a tool for the development of HerdD
 You will find the my.cnf and other configuration files used for HerdDB, YCSB and Mysql in the footnotes.
 
 ## Results
+
+Data saved on SSD (in ops/sec using 200 thread parallelism):
+
+Workload | HERD 0.8.0 | HERD 0.9.0 | MSYQL 5.7.24 | % ratio | notes
+--- | --- | --- | --- | --- | ---
+load phase SSD | 9740| 10238| 4543 | 235| 100% INSERT
+workloadA SSD | 13027 | 12900| 9615| 131| 50% READ - 50% UPDATE
+workloadB SSD | 18850| 18121| 16632 | 113| 95% READ - 5% UPDATE
+workloadC SSD | 20380 |19198| 19830 | 109| 100% READ
+workloadD SSD | 19597 | 18426| 16218 | 119| 95% READ (latest rows) - 5% INSERT
+workloadE SSD | 2843| 2740| 5826| 54| 95% SCAN (short range of records)  - 5% INSERT
+workloadF SSD | 11232 | 11132| 8058 | 131| 50% READ - 50% READ,MODIFY,WRITE
+workloadems1 SSD | 12247 | 12066| 6454 | 190| 32% INSERT - 64% UPDATE - 4% READ
+
