@@ -32,4 +32,11 @@ Metadata are stored inside ZooKeeper in a binary format, do not try to alter suc
 `bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --alter-tablespace --schema herd --param maxleaderinactivitytime --value 60000`
 
 
+## Using SQL
+Every of the functions above can be executed with the custom 'ALTER TABLESPACE' SQL syntax.
+
+`ALTER TABLESPACE 'herd','leader:foo'`
+`ALTER TABLESPACE 'herd','expectedreplicacount:2'`
+
+Beware that the client needs to contact the active leader for the default tablespace (named 'herd'). If you are using a HDBC drive you can set a default 'schema' on the java.sql.Connection
 
