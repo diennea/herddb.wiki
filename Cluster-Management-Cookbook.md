@@ -25,7 +25,7 @@ Metadata are stored inside ZooKeeper in a binary format, do not try to alter suc
 `bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --remove-replica --schema herd --node vitello`
 
 ### Change leader
-`bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --remove-replica --schema herd --node vitello`
+`bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --set-leader --schema herd --node vitello`
 
 ### Alter other tablespace parameters
 `bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --alter-tablespace --schema herd --param expectedreplicacount --value 2`
