@@ -5,8 +5,7 @@ This is a brief description of SQL/JDBC supported functions
 
 - CREATE/DROP TABLE
 - BEGIN/COMMIT/ROLLBACK TRANSACTION
-- ALTER TABLE ADD COLUMN
-- ALTER TABLE DROP COLUMN
+- ALTER TABLE ADD/DROP/MODIFY COLUMN
 - INSERT INTO TABLE (....) VALUES(....)
 - SELECT .... FROM TABLE WHERE PK=?  (lookup using Primary Key is the best data access pattern!!)
 - UPDATE TABLE SET ... WHERE PK=?   (lookup using Primary Key is the best data access pattern!!)
@@ -14,6 +13,8 @@ This is a brief description of SQL/JDBC supported functions
 - UPDATE TABLE SET ... WHERE ......
 - SELECT .... FROM TABLE WHERE ......
 - DELETE FROM TABLE WHERE ....
+- EXPLAIN TABLE
+- SHOW CREATE TABLE
 - JDBC PreparedStatements (which query plan cache, leveraging JDBC Parameters)
 - SUBQUERIES which deal on other tables on the same tablespace
 - SUM/COUNT/MIN/MAX aggregated functions
@@ -23,8 +24,11 @@ This is a brief description of SQL/JDBC supported functions
 
 Supported types:
 - strings (backed by java UTF encoding)
-- 32bit signed integers
-- 64bit signed integers
+- byte (8bit signed integers)
+- int (32bit signed integers)
+- long (64bit signed integers)
+- float (32bit single precision floating point)
+- double (64bit double precision floating point)
 - java.sql.Timestamp (datetimes with millisecond precision)
 - blobs (byte arrays)
 
@@ -38,6 +42,7 @@ Other notes:
 - PrimaryKey access is the best data access path
 - When a DML statement spans multiple columns the selection is performed in transaction and then the mutation on each row (READ_COMMITTED semantics, not REPEATABLE_READ or SERIALIZABLE)
 - Every column is NULLABLE, except from the columns in the PK
+- NOT NULL constraint for integer, long and strings types
 - There is no constraint on string length (syntax is supported only for supporting existing scripts)
 - Joins are very limited and are alwayes performed using a simple nested-loop algorithm
 
