@@ -15,6 +15,7 @@ This is a brief description of SQL/JDBC supported functions
 - DELETE FROM TABLE WHERE ....
 - EXPLAIN TABLE
 - SHOW CREATE TABLE
+- TRUNCATE TABLE
 - JDBC PreparedStatements (which query plan cache, leveraging JDBC Parameters)
 - SUBQUERIES which deal on other tables on the same tablespace
 - SUM/COUNT/MIN/MAX aggregated functions
