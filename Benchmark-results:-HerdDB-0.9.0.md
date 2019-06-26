@@ -38,7 +38,7 @@ workloadE HDD | 2871 | 2746| 5055 | 54| 95% SCAN (short range of records)  - 5% 
 workloadF HDD | 1270 | 1128| 947 | 119| 50% READ - 50% READ,MODIFY,WRITE
 workloadems1 HDD | 1594| 1294| 490 | 264| 32% INSERT - 64% UPDATE - 4% READ
 
-![image](https://user-images.githubusercontent.com/43852233/60159637-fc76c500-97f3-11e9-9a8a-b28de92d2f40.png)
+![image](https://user-images.githubusercontent.com/43852233/60159699-19ab9380-97f4-11e9-8fbc-47cbfcab9251.png)
 
 ## 	Configuration files 
 
