@@ -23,7 +23,7 @@ workloadE SSD | 2843| 2740| 5826| 54| 95% SCAN (short range of records)  - 5% IN
 workloadF SSD | 11232 | 11132| 8058 | 131| 50% READ - 50% READ,MODIFY,WRITE
 workloadems1 SSD | 12247 | 12066| 6454 | 190| 32% INSERT - 64% UPDATE - 4% READ
 
-![image](https://user-images.githubusercontent.com/43852233/60159525-aefa5800-97f3-11e9-9404-f6542b0452b3.png)
+![image](https://user-images.githubusercontent.com/43852233/60159929-8f176400-97f4-11e9-82ad-8ac44ec413ff.png)
 
 Data saved on HDD (in ops/sec using 200 thread parallelism):
 
@@ -38,7 +38,7 @@ workloadE HDD | 2871 | 2746| 5055 | 54| 95% SCAN (short range of records)  - 5% 
 workloadF HDD | 1270 | 1128| 947 | 119| 50% READ - 50% READ,MODIFY,WRITE
 workloadems1 HDD | 1594| 1294| 490 | 264| 32% INSERT - 64% UPDATE - 4% READ
 
-![image](https://user-images.githubusercontent.com/43852233/60159777-3ba51600-97f4-11e9-98fe-c21f0cc58d8f.png)
+![image](https://user-images.githubusercontent.com/43852233/60159864-6000f280-97f4-11e9-9e2c-33422c194cb1.png)
 
 ## 	Configuration files 
 
