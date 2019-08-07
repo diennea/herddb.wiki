@@ -35,7 +35,9 @@ TAG=v$RELEASE_VERSION
 git checkout master
 git pull --rebase
 mvn release:clean
-mvn release:branch -DbranchName=$BRANCH_NAME -DdevelopmentVersion=$MASTER_DEVELOPMENT_VERSION
+mvn release:branch \
+    -DbranchName=$BRANCH_NAME \
+    -DdevelopmentVersion=$MASTER_DEVELOPMENT_VERSION
 ```
 
 From now you can expect:
@@ -63,7 +65,12 @@ git push --dry-run
 
 ```
 git checkout $BRANCH_NAME
-mvn release:prepare -DautoVersionSubmodules=true  -DreleaseVersion=$RELEASE_VERSION -Dtag=$TAG  -DdevelopmentVersion=$RELEASE_DEVELOPMENT_VERSION -Darguments='-DskipTests=true' 
+mvn release:prepare \
+   -DautoVersionSubmodules=true  \
+   -DreleaseVersion=$RELEASE_VERSION \
+   -Dtag=$TAG  \
+   -DdevelopmentVersion=$RELEASE_DEVELOPMENT_VERSION \
+   -Darguments='-DskipTests=true' 
 ```
 
 From now you can expect:
@@ -81,7 +88,20 @@ Checklist:
 
 ```
 git checkout $TAG
-mvn release:perform -DreleaseProfiles=ossrh -Darguments='-DskipTests=true' 
+mvn release:perform \
+       -DreleaseProfiles=ossrh
+       -Darguments='-DskipTests=true' 
+```
+
+## Deploy artifacts to Majordodo Repository
+Checklist:
+- You need to have your dev.majordodo.org/nexus credentials written in settings.xml
+
+
+```
+git checkout $TAG
+mvn release:perform \
+       -Darguments='-DskipTests=true' 
 ```
 
 ## Create release page on GitHub
