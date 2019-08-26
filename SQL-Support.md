@@ -45,6 +45,6 @@ Other notes:
 - Every column is NULLABLE, except from the columns in the PK
 - NOT NULL constraint for integer, long and strings types
 - There is no constraint on string length (syntax is supported only for supporting existing scripts)
-- Joins are very limited and are alwayes performed using a simple nested-loop algorithm
+- Joins are very limited. Nested Loop Join, Sort-Merge Join and Hash Join are supported
 
 We will be very pleased to add any requested feature, just file an issue on the GitHub bugtracker
