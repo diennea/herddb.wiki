@@ -1,5 +1,6 @@
   * [Home](https://github.com/diennea/herddb/wiki)
   * [Getting Started](https://github.com/diennea/herddb/wiki/Getting-started)
+    * [Installing and running HerdDB] (Installing-and-running-HerdDB)
     * [Migrating from MySQL](https://github.com/diennea/herddb/wiki/Migrating-from-MySQL)
   * [Data storage](https://github.com/diennea/herddb/wiki/Data-storage)
     * [Non transactional Metadata](https://github.com/diennea/herddb/wiki/Non-transactional-Metadata)
