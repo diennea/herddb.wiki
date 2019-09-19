@@ -28,6 +28,8 @@ Or just download a [release](https://github.com/diennea/herddb/releases), unzip 
     bin/service server start
     tail -f server.service.log
 
+NOTE: if you need to specify the JAVA_HOME please edit the script under bin/setenv.sh
+
 In order to use the command line interface use
 
     bin/herddb-cli.sh -x jdbc:herddb:server:$(hostname):7000 -q "select * from sysnodes"
@@ -59,7 +61,7 @@ If you need to setup a datasource you should at least set this properties:
 * Default username: *sa*
 * Default password: *hdb*
 
-The standalone JDBC Driver is named: *herddb-jdbc-VERSION-uber.jar* and it contains the HerdDB client runtime and all the needed dependencies (like Netty and ZookKeeper)
+Inside the zip you will find also the standalone HerdDB JDBC Driver named: *herddb-jdbc-VERSION.jar*. Please nota that this "UBER" jar contains the HerdDB client runtime and all the needed dependencies (like Netty and ZookKeeper).
 
 # Setup your first cluster
 
@@ -75,8 +77,22 @@ By default the server will start an embedded Apache BookKeeper server (Bookie)
 
 The JDBC connection string now will be jdbc:herddb:zookeeper:localhost:2181
 
-This is the CLI:
+and the CLI will be:
 
         bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181 -sc
 
-Now unzip the distribution zip in another directory and change server.mode to conf/server.properties again and start the new node
+Now unzip the distribution zip in another directory, make the following changes to the conf/server.properties and then start the new node:
+
+        server.mode=cluster
+        server.port=7100
+        http.port=9846
+
+Connecting to the CLI again you could replicate the default tablespace "herd" to the second node:
+
+        ALTER TABLESPACE 'herd','expectedreplicacount:2'
+
+You could also create a new tablespace, and play with force a change of leader:
+
+        CREATE TABLESPACE 'mytablespace','expectedreplicacount:2'
+        SELECT * FROM SYSTABLESPACEREPLICASTATE
+        ALTER TABLESPACE 'mytablespace','leader:NODEID'
