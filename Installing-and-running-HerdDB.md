@@ -4,10 +4,9 @@ This page describes HerdDB deploying modes and how to configure the JDBC client 
 
 ## Server deployment modes
 
-HerdDB was primarily designed to run server and client inside the same JVM application (embedded mode) but it can also
-run with the server in standalone mode with external client connecting to it. This is mainly due to the requirement to support standard reference benchmarks (like YCSB), but it's also fully supported for production.
+HerdDB was primarily designed to run server and client inside the same JVM application (embedded mode) but it also support a "standalone mode" with external client connecting to a separate server. This started mainly due to the requirement to support standard reference benchmarks (like YCSB), but it's a configuration supported also for production.
 
-This means that you can run the server in standalone mode, as you would do with MySQL, PostgreSQL or any other database, but you can also deploy the server inside the same process of the client application, like SQLLite, RocksDB, BerkeleyDB.
+This means that you can run the server as you would do with MySQL, PostgreSQL or any other database, but you can also deploy the server inside the same process of the client application, like SQLLite, RocksDB, BerkeleyDB.
 
 Note that HerdDB can be deploy in a fully replicated environment both in "embedded mode" and "standalone mode".
 
@@ -17,7 +16,7 @@ HerdDB supports replication for these two main use-cases:
 - high-availability: replicate data between nodes to prevent the loss of data in case of machine failure
 - scalability: scale up performances by adding multiple nodes
 
-Beware that for the "scalability" point to be true you must remember that HerdDB scales out evenly only if you have many tablespaces, because all of the data of a single tablespace must reside on a single node.
+Beware that for the "scalability" point to be true you must remember that HerdDB scales out evenly only if you have many tablespaces because all of the data of a single tablespace must reside on a single node.
 Having a single tablespace with ten replicas won't buy you more "performances", but only more copies of the data. on the contrary, the more tablespaces you have the more you can achieve a good spreading of load across the nodes.
 
 ## Recipes
