@@ -1,7 +1,8 @@
 # Getting started
 
-HerdDB has born to be a JVM-Embedded database, so maybe the best option to start playing with it with a Java program.
-Actually only the JDBC API is in use in production and the "internal" API is very likely to change from version to version.
+HerdDB was created from the get go to be a JVM-Embedded database and from a developer point of view the best way to start playing with it is through a Java application.
+
+For a list of installation mode and recipes please refer to [this page](https://github.com/diennea/herddb/wiki/Installing-and-running-HerdDB).
 
     try (HerdDBEmbeddedDataSource dataSource = new HerdDBEmbeddedDataSource();) {
             try (Connection con = dataSource.getConnection();
@@ -14,7 +15,11 @@ Actually only the JDBC API is in use in production and the "internal" API is ver
                     } 
     }
 
-# Running HerdDB server
+Please note that the main API used in production to connect to HerdDB is the JDBC driver and that the "internal" API could change from version to version.
+
+# Running a simple standalone HerdDB server
+
+HerdDB could also run in standalone mode with the Server separated from the Client.
 
 You can start by using [docker](https://github.com/diennea/herddb/tree/master/herddb-docker).
 
@@ -47,7 +52,7 @@ This way you will connect to HerdDB using the JDBC driver and the JDBC URL: `jdb
                     assertTrue(rs.next());
     }
 
-If you need to setup a datasource you should at least use this properties:
+If you need to setup a datasource you should at least set this properties:
 
 * JDBC Driver: *herddb.jdbc.Driver*
 * JDBC URL: *jdbc:herddb:server:$(hostname):7000*
@@ -75,4 +80,3 @@ This is the CLI:
         bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181 -sc
 
 Now unzip the distribution zip in another directory and change server.mode to conf/server.properties again and start the new node
-
