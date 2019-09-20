@@ -87,12 +87,24 @@ Now unzip the distribution zip in another directory, make the following changes 
         server.port=7100
         http.port=9846
 
-Connecting to the CLI again you could replicate the default tablespace "herd" to the second node:
+Connecting to the CLI again you could setup the replication of the default tablespace "herd" to the second node and setup the failover timeframe:
 
-        ALTER TABLESPACE 'herd','expectedreplicacount:2'
+        ALTER TABLESPACE 'herd','expectedreplicacount:2','maxleaderinactivitytime:60000'
 
-You could also create a new tablespace, and play with force a change of leader:
+You could also create a new tablespace, force a change of leadership, and create a test table:
 
         CREATE TABLESPACE 'mytablespace','expectedreplicacount:2'
         SELECT * FROM SYSTABLESPACEREPLICASTATE
-        ALTER TABLESPACE 'mytablespace','leader:NODEID'
+        ALTER TABLESPACE 'mytablespace','leader:NODEID','maxleaderinactivitytime:60000'
+        CREATE TABLE mytablespace.test1 (id long AUTO_INCREMENT PRIMARY KEY, lastname varchar(255), firstname varchar(255), address varchar(255), city varchar(255))
+        INSERT INTO mytablespace.test1 values (null,'Bob','Ross','Painter Street','Miami')
+        SELECT * from mytablespace.test1
+
+Then you can shutdown the second node (the one that is Leader for the 'mytablespace' tablespace), monitor from the web interface (or from the systemtables) the failover status and try to read the data from the replica:
+
+        SELECT * FROM SYSTABLESPACEREPLICASTATE
+        SELECT * from mytablespace.test1
+
+Lastly, if you restart the second node you will see that it will become a "follower" for the 'mytablespace' tablespace
+
+Note that, if you want to test a fully replicated environment, you need to provide an external ZooKeeper cluster (the zookeeper start script embedded in HerdDB supports only single server ensemble).
