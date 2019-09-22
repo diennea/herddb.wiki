@@ -1,4 +1,4 @@
-### THIS IS ONLY A DRAFT
+# THIS IS ONLY A DRAFT
 
 This page describes HerdDB deploying modes and how to configure the JDBC client for each one
 
@@ -22,13 +22,36 @@ Having a single tablespace with ten replicas won't buy you more "performances", 
 ## Recipes
 
 ### Running server for tests
-(embedded, in memory only data, no journal)
+You can run HerdDB for unit tests of your java application.
+In this case data won't be persisted, and you won't be able to handle databases bigger than the available Heap memory.
+
+You are going to use [https://github.com/diennea/herddb/blob/master/herddb-jdbc/src/main/java/herddb/jdbc/HerdDBEmbeddedDataSource.java](HerdDBEmbeddedDatasource) or a JDBC URL like `jdbc:herddb:local`
 
 ### Standalone mode
-(standalone single process, data on local disk, metadata on local disk, journal on local disk)
+You can run a single instance server, as a standalone process. This way data, metadata and the journal reside on a local disk to the server.
+You can use different directories for metadata, data and journal.
+
+The JDBC URL will look like: `jdbc:herddb:server:localhost:7000'.
+For configuration of security features (SASL, TLS...) please referer to the documentation.
+
+In order to start and manage the standalone service just unzip the distribution package, configure conf/server.properties and run `bin/service server start`
+
+The default port is 7000 and the CLI (bin/herddb-cli.sh) will by default connect to that port, without encryption and with default simple (SASL md5 actually) autentication with default username/password.
 
 ### Replicated mode
-(multi processes on different machines, data on local disks of server, matadata on ZooKeeper, journal on BookKeeper)
+In order to run in replicated mode you have to setup a ZooKeeper cluster and provide the connection string to the ZooKeeper.
+
+In replicated mode you can see:
+- metadata stored on ZooKeeper
+- service discovery data on ZooKeeper
+- journal on BookKeeper
+- data replicated to local disks of HerdDB servers
+
+For each tablespace you have a set of nodes (replicas) that keep a local copy of the data.
+Each write from the client flows to the 'leader' node of the tablespace, that writes the change to the journal using BookKeeper.
+BookKeeper replicates the entry to a number of nodes (bookies)
+
+WORK-IN-PROGRESS
 
 ### Embedding in the client application
 (running a simple, non distributed, application, with embedded server, is trivial)
