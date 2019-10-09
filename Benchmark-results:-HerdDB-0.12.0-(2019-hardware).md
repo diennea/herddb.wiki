@@ -4,7 +4,7 @@ For info on YCSB and how to use it to make the bench, see [this page]( https://g
 This bench compares the throughput of **HerdDB 0.10.0**, **HerdDB 0.12.0** and **MYSQL 5.7.24** on different disk subsystems (SSD and HDD). To maintain repeatable results each bench has been performed multiple times on the same "cloud" machine (CentOS 7 machine with 64GB of RAM and 16 virtual CPU - SSD rated for 2300 IOPS, HDD rated for 500 IOPS top) starting each time with an empty table. The data-set can be fully saved in-memory by both applications (1000000 recordcount and operationcount).
 
 
-**Please note that older benchmarks used a different machine and are not comparable.** This bench has been used as a tool for the development of HerdDB and a more scientific analysis/real-world data approach is needed to correlate the results to real-world scenarios. For example, the access pattern of your application may differ heavily from the ones used in the benches.
+This bench has been used as a tool for the development of HerdDB and a more scientific analysis/real-world data approach is needed to correlate the results to real-world scenarios. For example, the access pattern of your application may differ heavily from the ones used in the benches.
 
 
 You will find the my.cnf and other configuration files used for HerdDB, YCSB and Mysql in the footnotes.
