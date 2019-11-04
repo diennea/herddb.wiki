@@ -11,7 +11,7 @@ git remote show origin
 git branch
 ```
 
-Checkout the branch you need to build (default to master)
+If you want to build a branch other than Master (the default) checkout that specific branc
 ```
 git checkout -b release/0.11 origin/release/0.11
 git branch
@@ -22,4 +22,4 @@ Perform maven clean install with the -DskipTests option
 mvn clean install -DskipTests
 ```
 
-You will find the build files under herddb-services/target/ (and inside the default maven repository .m2)
+You will find the build files under herddb-services/target/ (and, also, inside the default maven repository .m2)
