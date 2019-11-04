@@ -1,5 +1,3 @@
-# Build guide
-
 Ensure you have at least JDK11 and Maven 3.6.X
 ```
 $JAVA_HOME/bin/java -version
