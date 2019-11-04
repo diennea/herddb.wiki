@@ -3,6 +3,7 @@
     * [Installing and running HerdDB](Installing-and-running-HerdDB)
     * [Using JDBC Driver](https://github.com/diennea/herddb/wiki/Using-JDBC-Driver)
     * [Migrating from MySQL](https://github.com/diennea/herddb/wiki/Migrating-from-MySQL)
+    * [Build from Source](https://github.com/diennea/herddb/wiki/Build-from-source)
   * [Data storage](https://github.com/diennea/herddb/wiki/Data-storage)
     * [Non transactional Metadata](https://github.com/diennea/herddb/wiki/Non-transactional-Metadata)
     * [System tables and System tablespaces](https://github.com/diennea/herddb/wiki/System-tables-and-system-tablespaces)
