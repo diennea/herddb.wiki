@@ -1,6 +1,5 @@
-# THIS IS ONLY A DRAFT
-
-This page describes HerdDB deploying modes and how to configure the JDBC client for each one
+This page describes HerdDB deploying modes and how to configure the JDBC client for each one.
+If you want to try out HerdDB please refer to the [Getting Started guide](https://github.com/diennea/herddb/wiki/Getting-started).
 
 ## Server deployment modes
 
@@ -54,10 +53,15 @@ BookKeeper replicates the entry to a number of nodes (bookies)
 WORK-IN-PROGRESS
 
 ### Embedding in the client application
-(running a simple, non distributed, application, with embedded server, is trivial)
+HerdDB supports embedding server and client inside the same JVM application: it was in fact designed for this primary purpose and it's know to be used in production in this mode.
+
 (describe the challenges of packaging and running the server together with the client application, the client application typically will be a distributed application, describe how the client talk with the servers, ZK and the Bookies)
+
+WORK-IN-PROGRESS
 
 ### Running on docker
 Currently we do not have any reported usage of HerdDB in production on docker. Its core components (ZooKeeper and BookKeeper) are ready for the cloud and they are known to be used in production by a large number of companies.
 
-(describe point of attention to run herddb on fire and forget machine, eg. which part of herd need to be persisted)
+(describe point of attention to run herddb on fire and forget machine, eg. which components/data of herd that need to be persisted)
+
+WORK-IN-PROGRESS
