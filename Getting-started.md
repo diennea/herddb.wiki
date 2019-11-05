@@ -1,5 +1,3 @@
-# Getting started
-
 HerdDB was created from the get go to be a JVM-Embedded database and from a developer point of view the best way to start playing with it is through a Java application.
 
 For a list of installation mode and recipes please refer to [this page](https://github.com/diennea/herddb/wiki/Installing-and-running-HerdDB).
