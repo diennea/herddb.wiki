@@ -34,6 +34,7 @@ TAG=v$RELEASE_VERSION
 
 git checkout master
 git pull --rebase
+git clean -xdf
 mvn release:clean
 mvn release:branch \
     -DbranchName=$BRANCH_NAME \
@@ -65,6 +66,7 @@ git push --dry-run
 
 ```
 git checkout $BRANCH_NAME
+git clean -xdf
 mvn release:prepare \
    -DautoVersionSubmodules=true  \
    -DreleaseVersion=$RELEASE_VERSION \
