@@ -95,7 +95,7 @@ You could also create a new tablespace, force a change of leadership, and create
         SELECT * FROM SYSTABLESPACEREPLICASTATE
         ALTER TABLESPACE 'mytablespace','leader:NODEID','maxleaderinactivitytime:60000'
         CREATE TABLE mytablespace.test1 (id long AUTO_INCREMENT PRIMARY KEY, lastname varchar(255), firstname varchar(255), address varchar(255), city varchar(255))
-        INSERT INTO mytablespace.test1 values (null,'Bob','Ross','Painter Street','Miami')
+        INSERT INTO mytablespace.test1 (id,lastname,firtname,address,city) values (null,'Bob','Ross','Painter Street','Miami')
         SELECT * from mytablespace.test1
 
 Then you can shutdown the second node (the one that is Leader for the 'mytablespace' tablespace), monitor from the web interface (or from the systemtables) the failover status and try to read the data from the replica:
