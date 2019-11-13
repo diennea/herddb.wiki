@@ -3,7 +3,7 @@
 If you have to migrate data from MySQL (or any other database which can dump the contents to a SQL file) you can use the provided herddb-cli.sh script.
 As backup files can be huge herddb-cli script can read directly gzipped files
 
-bin/herddb-cli.sh -f my_huge_dump_file.sql.gz --frommysqldump
+bin/herddb-cli.sh -f my_huge_dump_file.sql.gz --mysql
 
 The --frommysqldump tells the cli that the file is from MySQL and so some MySQL weird syntax will handled as well
 
@@ -13,7 +13,7 @@ The --frommysqldump tells the cli that the file is from MySQL and so some MySQL 
 You can easily spread your tables using a Groovy script which maps each table name to a tablespace name.
 This is very useful when you have to distribute and existing database to a distributed HerdDB cluster
 
-bin/herddb-cli.sh -f my_huge_dump_file.sql.gz --frommysqldump -tsm tablespacemapper.groovy 
+bin/herddb-cli.sh -f my_huge_dump_file.sql.gz --mysql -tsm tablespacemapper.groovy 
 
 Sample "tablespacemapper.groovy" code:
 
