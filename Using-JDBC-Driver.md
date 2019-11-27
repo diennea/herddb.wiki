@@ -8,6 +8,8 @@ Add a dependency to the JDBC Driver using your favourite dependency management s
 
 [Search on Maven central for latest and greatest version](https://mvnrepository.com/artifact/org.herddb/herddb-jdbc)
 
+Alternatively use the FAT/Uber JDBC Jar provided inside the release package (you could find it also on Maven)
+
 ## In memory server for tests
 In order to start an embedded server for unit tests just use the following configuration:
 - JDBC URL: jdbc:herddb:local
