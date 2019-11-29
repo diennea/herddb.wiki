@@ -6,3 +6,4 @@
   * [Benchmark results: HerdDB 0.10.0](https://github.com/diennea/herddb/wiki/Benchmark-results:-HerdDB-0.10.0)
   * [Benchmark results: HerdDB 0.10.0 (2019 hardware)](https://github.com/diennea/herddb/wiki/Benchmark-results:-HerdDB-0.10.0-(2019-hardware))
   * [Benchmark results: HerdDB 0.12.0 (2019 hardware)](https://github.com/diennea/herddb/wiki/Benchmark-results:-HerdDB-0.12.0-(2019-hardware))
+* [Benchmark results: HerdDB 0.13.0 (2019 hardware)](https://github.com/diennea/herddb/wiki/Benchmark-results:-HerdDB-0.13.0-(2019-hardware))
