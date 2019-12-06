@@ -29,6 +29,7 @@ Metadata are stored inside ZooKeeper in a binary format, do not try to alter suc
 
 ### Alter other tablespace parameters
 `bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --alter-tablespace --schema herd --param expectedreplicacount --value 2`
+
 `bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --alter-tablespace --schema herd --param maxleaderinactivitytime --value 60000`
 
 
