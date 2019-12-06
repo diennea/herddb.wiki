@@ -19,6 +19,7 @@ Metadata are stored inside ZooKeeper in a binary format, do not try to alter suc
 
 ### Add a node as replica
 `bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --add-replica --schema herd --node vitello`
+
 `bin/herddb-cli.sh -x jdbc:herddb:zookeeper:localhost:2181/herd --show-tablespace --schema herd`
 
 ### Remove a replica
