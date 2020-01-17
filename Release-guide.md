@@ -89,7 +89,6 @@ Checklist:
 
 
 ```
-git checkout $TAG
 mvn release:perform \
        -DreleaseProfiles=ossrh \
        -Darguments='-DskipTests=true' 
