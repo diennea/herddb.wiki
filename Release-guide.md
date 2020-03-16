@@ -94,13 +94,11 @@ mvn release:perform \
        -Darguments='-DskipTests=true' 
 ```
 
-## Deploy artifacts to Majordodo Repository
+## Deploy artifacts only to Majordodo Repository
 Checklist:
 - You need to have your dev.majordodo.org/nexus credentials written in settings.xml
 
-
 ```
-git checkout $TAG
 mvn release:perform \
        -Darguments='-DskipTests=true' 
 ```
