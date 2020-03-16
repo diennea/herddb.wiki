@@ -89,6 +89,7 @@ Checklist:
 
 
 ```
+## on mac execute export GPG_TTY=$(tty)
 mvn release:perform \
        -DreleaseProfiles=ossrh \
        -Darguments='-DskipTests=true' 
@@ -99,6 +100,7 @@ Checklist:
 - You need to have your dev.majordodo.org/nexus credentials written in settings.xml
 
 ```
+
 mvn release:perform \
        -Darguments='-DskipTests=true' 
 ```
