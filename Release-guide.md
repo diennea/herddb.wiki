@@ -18,6 +18,11 @@ $JAVA_HOME/bin/java -version
 mvn -version
 ```
 
+Build release branch with -Possrh profile
+```
+mvn clean install -DskipTests -Possrh
+```
+
 In case you are performing new major release, for instance you are releasing 0.7.0, so current master should be 0.7.0-SNAPSHOT, new master will be 0.8.0-SNAPSHOT, you will be creating a release/0.7 branch and a v0.7.0 tag
 
 In case you are performing a minor release, for instance you are releasing 0.7.1, you will be starting from release/0.7 branch, with version 0.7.1-SNAPSHOT, new version on that branch will be 0.7.2-SNAPSHOT and at the end you will have a v0.7.1 tag
