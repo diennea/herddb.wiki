@@ -20,6 +20,7 @@ mvn -version
 
 Build release branch with -Possrh profile
 ```
+## on mac execute export GPG_TTY=$(tty)
 mvn clean install -DskipTests -Possrh
 ```
 
