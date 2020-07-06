@@ -27,4 +27,8 @@ There are some DB features which are available only among tables of the same tab
 Replication is configured at tablespace level, for each tablespace only one server is designed to be the 'leader' (manager) and then you can configure a set of 'replicas'.
 The system automatically replicates data and handles transparently server failures.
 
+## Overview
 
+Intoducing HerdDB - Pulsar Summit 2020 - Enrico Olivelli
+
+[![Intoducing HerdDB - Youtube link](https://img.youtube.com/vi/K7xQZ9V9Ml0/0.jpg)](https://www.youtube.com/watch?v=K7xQZ9V9Ml0)
