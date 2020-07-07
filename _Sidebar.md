@@ -12,7 +12,7 @@
   * [Backup and restore](https://github.com/diennea/herddb/wiki/Backup-Restore)
   * [Replication](https://github.com/diennea/herddb/wiki/Replication)
   * [SQL Support](https://github.com/diennea/herddb/wiki/SQL-Support)
-    * [Custom SQL reference](https://github.com/diennea/herddb/wiki/Special-SQL-reference)
+    * [Custom SQL reference](https://github.com/diennea/herddb/wiki/Custom-SQL-reference)
   * [Cluster Management Cookbook](https://github.com/diennea/herddb/wiki/Cluster-Management-Cookbook)
   * [Release Guide](https://github.com/diennea/herddb/wiki/Release-guide)
 
