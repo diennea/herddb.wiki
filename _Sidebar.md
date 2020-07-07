@@ -18,3 +18,5 @@
 
   * [Benchmarking HerdDB: YCSB usage](https://github.com/diennea/herddb/wiki/Benchmark-HerdDB:-YCSB-usage)
     * [Benchmark results History](https://github.com/diennea/herddb/wiki/Benchmark-results:-YCSB-History)
+
+  * [Talks & Publications](https://github.com/diennea/herddb/wiki/Talks-&-Publications)
