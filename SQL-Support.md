@@ -3,7 +3,7 @@ HerdDB is born due to the need to port existing JDBC application to a distribute
 This is a brief description of SQL/JDBC supported functions
 If you need to support any of the SQL constructs just ask to the dev team on the mailing-list, file a GitHub issue or a JIRA issue
 
-HerdDB uses Apache Calcite in order to parse SQL and create a data access plan
+HerdDB uses Apache Calcite and jSQLParser in order to parse SQL and create a data access plan
 Apache Calcite SQL reference is [here](https://calcite.apache.org/docs/reference.html)
 We are enabling Babel Parser, and MySQL 5.6 dialect.
 In order to use reserved words you have to use MySQL backticks.
@@ -14,23 +14,26 @@ Supported SQL Commands:
 - CREATE/DROP TABLE
 - BEGIN/COMMIT/ROLLBACK TRANSACTION
 - ALTER TABLE ADD/DROP/MODIFY COLUMN
-- INSERT INTO TABLE (....) VALUES(....)
-- UPSERT INTO TABLE (....) VALUES(....)
+- INSERT INTO TABLE (....) VALUES (....)
+- UPSERT INTO TABLE (....) VALUES (....)
 - SELECT .... FROM TABLE WHERE PK=?
-- UPDATE TABLE SET ... WHERE PK=?
-- DELETE FROM  TABLE ... WHERE PK=?
-- UPDATE TABLE SET ... WHERE ......
-- SELECT .... FROM TABLE WHERE ......
+- UPDATE TABLE SET .... WHERE PK=?
+- DELETE FROM  TABLE .... WHERE PK=?
+- UPDATE TABLE SET .... WHERE ....
+- SELECT .... FROM TABLE WHERE ....
 - DELETE FROM TABLE WHERE ....
 - EXPLAIN QUERY
 - SHOW CREATE TABLE
 - TRUNCATE TABLE
 - JDBC PreparedStatements (which query plan cache, leveraging JDBC Parameters)
 - SUBQUERIES which deal on other tables on the same tablespace
-- SUM/COUNT/MIN/MAX aggregated functions
-- UPPER/LOWER scalar functions
+- SUM, COUNT, MIN, MAX aggregated functions
+- UPPER, LOWER scalar functions
 - AUTO_INCREMENT for integer/long columns (only on single columns PKs)
 - CURRENT_TIMESTAMP MySQL virtual column
+- YEAR, MONTH, DAYOFMONTH, DAYOFWEEK, HOUR, MINUTE, SECOND date functions
+- TIMESTAMPDIFF, TIMESTAMPADD date functions
+- FLOOR(datetime AS DAY) function
 
 Supported types:
 - strings (backed by java UTF encoding)
@@ -53,6 +56,7 @@ Other notes:
 - Transactions hold READ_LOCKs for each record selected and WRITE_LOCKS for each record INSERTED/UPDATED/DELETED
 - Using SELECT .... FOR UPDATE the transaction will hold a WRITE_LOCK for each record 
 - Every column is NULLABLE if not denoted as "NOT NULL"
+- DEFAULT is available for all types excluding "byte". For Timestamp columns only CURRENT_STATEMENT is supported
 - NOT NULL constraint is only available for "integer", "long" and "string" types
 - There is no constraint on string length (syntax is supported only for supporting existing scripts)
 - Joins are quite limited. Nested Loop Join, Sort-Merge Join and Hash Join are supported
