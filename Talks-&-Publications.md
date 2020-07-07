@@ -1,9 +1,9 @@
-# 2019
+## 2019
 
 [How to use Apache Pulsar Manager with HerdDB](https://medium.com/streamnative/how-to-use-apache-pulsar-manager-with-herddb-dd265c955ca4) - Enrico Olivelli
 
 
-# 2020
+## 2020
 [How to Build a Distributed Database with Apache BookKeeper](https://streamnative.io/blog/tech/2020-02-04-how-to-build-database) - Enrico Olivelli
 > [Part 1](https://streamnative.io/blog/tech/2020-02-04-how-to-build-database/) - [Part 2](https://streamnative.io/blog/tech/2020-04-14-distributed-database-bk2/) - [Part 3](https://streamnative.io/blog/tech/2020-05-12-distributed-database-bk3/)
 
