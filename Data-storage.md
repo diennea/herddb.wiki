@@ -111,20 +111,26 @@ Notes:
 
 # Durability and storage options
 
-Since 0.8.0 you can configure the system in order to tune durability guarantees and how data is written to the OS.
+You can configure the system in order to tune durability guarantees and how data is written to the OS.
 
 If you are using local storage mode (without BookKeeper) you can configure the txlog with these options:
 - acknowledge writes only after fdatasync (default, this is what you expect from a database)
 - do not perform fdatasync on txlog (okay for tests and for bulk loads)
 - perform fdatasync periodically (is this really useful ? sometimes)
 
-You can also dedide to use Linux O_DIRECT mode in order to write to disks, in some cases this leads to better performances (even x100 on Linux 4 kernels), but sometimes things go worse. You have to try and bench your system.
+You can also use Linux O_DIRECT mode in order to write to disks, in some cases this leads to better performances (even x100 on Linux 4 kernels), but sometimes things go worse. You have to try and bench your system.
 
-If you are using BookKeeper you are always guaranteed that writes are persisted durably, there is no way not to fsync.
+If you are using BookKeeper you are always guaranteed that writes are persisted durably, there is no way not to fdatasync (unless you configure the Bookie with journalSyncData=false, but it is not suggested as it can lead to data loss).
 
 Regarding *data page* and *index page* writes you can choose to use O_DIRECT mode or normal fdatasync mode.
 
 Please refer to the default configuration file for the list of all knobs
 https://github.com/diennea/herddb/blob/master/herddb-services/src/main/resources/conf/server.properties
 
+# Diskless cluster mode
+When you are running with mode=diskless-cluster even the data and index pages are written to the Bookies.
+This configuration has the advantage that the server does not need a persistent volume, but you have only to care about ZooKeeper and BookKeeper servers.
+The mapping between Pages and Ledgers is still saved on ZooKeeper but reads and writes are never performed on the hotpaths (reads and writes), basically only during boot or during checkpoints.
+
+Currently this mode is suggested if your data reside mostly in memory and you do not need to swap-in data and especially index pages from the bookies. If you have to choose then choose to keep as much as possible the indexes in memory as the primary key index is the hottest data structure that is used for reads and for writes.
 
