@@ -11,3 +11,5 @@ When a replica boots for the first time it has to contact the actual leader for 
 
 Beware that usually a node is leader for some tablespaces and replica for other tablespaces, this way the load due to the role of leadearship can be balanced among the whole cluster.
 Another very simple two machines setup can be to keep a master node as leader for all the tablespaces and a second node as replica. However this is not the common case for HerdDB, which is designed to handle hundres of tablespaces and it is better to spread the load among all the nodes.
+
+See also [Data storage](https://github.com/diennea/herddb/wiki/Data-storage) in order to understand how we are storing data in Diskless cluster mode, that is when you want to store data entirely on BookKeeper
