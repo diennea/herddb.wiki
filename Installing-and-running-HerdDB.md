@@ -24,7 +24,7 @@ Having a single tablespace with ten replicas won't buy you more "performances", 
 You can run HerdDB for unit tests of your java application.
 In this case data won't be persisted, and you won't be able to handle databases bigger than the available Heap memory.
 
-You are going to use [https://github.com/diennea/herddb/blob/master/herddb-jdbc/src/main/java/herddb/jdbc/HerdDBEmbeddedDataSource.java](HerdDBEmbeddedDatasource) or a JDBC URL like `jdbc:herddb:local`
+You are going to use a JDBC URL like `jdbc:herddb:local:dbname` or [HerdDBEmbeddedDataSource](https://github.com/diennea/herddb/blob/master/herddb-jdbc/src/main/java/herddb/jdbc/HerdDBEmbeddedDataSource.java).
 
 ### Standalone mode
 You can run a single instance server, as a standalone process. This way data, metadata and the journal reside on a local disk to the server.
@@ -35,9 +35,9 @@ For configuration of security features (SASL, TLS...) please referer to the docu
 
 In order to start and manage the standalone service just unzip the distribution package, configure conf/server.properties and run `bin/service server start`
 
-The default port is 7000 and the CLI (bin/herddb-cli.sh) will by default connect to that port, without encryption and with default simple (SASL md5 actually) autentication with default username/password.
+The default port is 7000 and the CLI (bin/herddb-cli.sh) will by default connect to that port, without encryption and with default simple authentication with default username/password.
 
-### Replicated mode
+### Cluster mode - classic
 In order to run in replicated mode you have to setup a ZooKeeper cluster and provide the connection string to the ZooKeeper.
 
 In replicated mode you can see:
@@ -50,14 +50,25 @@ For each tablespace you have a set of nodes (replicas) that keep a local copy of
 Each write from the client flows to the 'leader' node of the tablespace, that writes the change to the journal using BookKeeper.
 BookKeeper replicates the entry to a number of nodes (bookies)
 
-WORK-IN-PROGRESS
+### Cluster mode - diskless flavour
+In order to run in replicated mode you have to setup a ZooKeeper cluster and provide the connection string to the ZooKeeper.
+In diskless-cluster mode data is persisted entirely on Bookies and metadata on ZooKeeper, servers are totally stateless containers for the runtime.
+
+In replicated diskless mode you can see:
+- metadata stored on ZooKeeper
+- service discovery data on ZooKeeper
+- journal on BookKeeper
+- data written to Bookies
+
+For each tablespace you have a set of nodes (replicas) that are allowed to serve traffic.
+Each write from the client flows to the 'leader' node of the tablespace, that writes the change to the journal using BookKeeper.
+BookKeeper replicates the entry to a number of nodes (bookies).
+Data pages are written to BookKeeper as well, with a replication factor equal to the 'expectedreplicacount' configuration of the tablespace.
+
 
 ### Embedding in the client application
-HerdDB supports embedding server and client inside the same JVM application: it was in fact designed for this primary purpose and it's know to be used in production in this mode.
+HerdDB supports embedding server and client inside the same JVM application: it was in fact designed for this primary purpose and it's known to be used in production in this mode.
 
-(describe the challenges of packaging and running the server together with the client application, the client application typically will be a distributed application, describe how the client talk with the servers, ZK and the Bookies)
-
-WORK-IN-PROGRESS
 
 ### Running on docker
 Currently we do not have any reported usage of HerdDB in production on docker. Its core components (ZooKeeper and BookKeeper) are ready for the cloud and they are known to be used in production by a large number of companies.
