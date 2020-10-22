@@ -10,3 +10,7 @@
 [Intoducing HerdDB](https://www.youtube.com/watch?v=K7xQZ9V9Ml0) - Pulsar Summit 2020 - Enrico Olivelli
 
 [![Intoducing HerdDB - Youtube link](https://img.youtube.com/vi/K7xQZ9V9Ml0/0.jpg)](https://www.youtube.com/watch?v=K7xQZ9V9Ml0)
+
+[After NoSQL discover CloudSQL databases](https://www.youtube.com/watch?v=EinPVQlaLqw) - ApacheCon @Home 2020 -ERomain Manni-Bucau, Enrico Olivelli
+
+[![After NoSQL discover CloudSQL databases](https://img.youtube.com/vi/EinPVQlaLqw/0.jpg)](https://www.youtube.com/watch?v=EinPVQlaLqw)
