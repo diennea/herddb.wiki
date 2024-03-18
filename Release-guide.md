@@ -95,6 +95,7 @@ Checklist:
 
 
 ```
+export MAVEN_OPTS="--add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.desktop/java.awt.font=ALL-UNNAMED"
 ## on mac execute export GPG_TTY=$(tty)
 mvn release:perform \
        -DreleaseProfiles=ossrh \
